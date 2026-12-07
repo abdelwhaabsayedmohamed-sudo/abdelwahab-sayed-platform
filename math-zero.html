@@ -8,121 +8,104 @@
 
 <style>
 *{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#071426;color:#f4f7ff;line-height:1.9}
+header{padding:20px 7%;background:#0c1e36;border-bottom:1px solid #24466c;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.brand{font-size:20px;font-weight:bold;color:#66c7ff}
+a{color:inherit;text-decoration:none}
+.back{color:#9edcff;border:1px solid #3975a5;padding:8px 15px;border-radius:10px}
+main{width:min(1050px,90%);margin:40px auto}
+.hero{padding:40px 22px;text-align:center;border-radius:22px;background:linear-gradient(135deg,#102f52,#123d65);border:1px solid #28618d}
+.hero h1{font-size:clamp(26px,5vw,38px);margin:0 0 10px;color:#8bd7ff}
+.hero p{color:#c5d9ec;margin:5px 0}
+.section-title{color:#75ceff;margin:38px 0 18px;font-size:23px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
+.card{background:#10243d;border:1px solid #24466c;border-radius:16px;padding:22px}
+.card h3{color:#8bd7ff;margin-top:0}
+.card p{color:#c2d0df}
+.status{display:inline-block;padding:5px 12px;border-radius:20px;background:#183b5b;color:#9edcff;font-size:13px}
+.empty{margin-top:12px;padding:15px;background:#0c1e36;border:1px dashed #3975a5;border-radius:12px;color:#b9cce0;text-align:center}
+footer{text-align:center;padding:25px;color:#91a9c1;border-top:1px solid #24466c;margin-top:55px}
+.file-list{display:grid;gap:9px;margin-top:12px}
+.file-link{display:inline-block;color:#9edcff;text-decoration:underline;text-underline-offset:4px;margin:5px 0}
+.exam-intro p{color:#cbd9e8}
+.exam-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.action-btn{background:#1686c4;color:white;border:0;border-radius:11px;padding:12px 22px;font-size:16px;font-weight:bold;cursor:pointer;font-family:inherit}
+.action-btn:hover{background:#239bdc}
+.action-btn:disabled{opacity:.55;cursor:not-allowed}
+.exam-top{position:sticky;top:0;z-index:5;background:#0c1e36;border:1px solid #3975a5;border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;margin:18px 0;gap:10px}
+.timer{font-size:24px;font-weight:bold;color:#8bd7ff;font-variant-numeric:tabular-nums}
+.timer.warning{color:#ffb36b}
+.question-card{background:#0c1e36;border:1px solid #24466c;border-radius:14px;padding:18px;margin:14px 0}
+.question-card h3{color:#8bd7ff;margin:0 0 8px}
+.question-text{font-size:18px;direction:ltr;text-align:left;background:#10243d;padding:12px;border-radius:9px;overflow-wrap:anywhere}
+.choice{display:flex;gap:10px;align-items:flex-start;padding:10px;margin:8px 0;border:1px solid #294b6e;border-radius:9px;cursor:pointer;color:#e8f2fc}
+.choice:hover{background:#142f4b}
+.choice input{margin-top:7px;accent-color:#28a9ed}
+.submit-btn{width:100%;margin:18px 0}
+.result-summary{margin:18px 0;padding:18px;border:1px solid #3975a5;border-radius:14px;background:#102f52}
+.result-score{font-size:28px;color:#8bd7ff;font-weight:bold}
+.solution{margin-top:12px;padding:14px;border-radius:10px;background:#10243d;border-right:4px solid #39a5d8;color:#d6e5f3}
+.correct-answer{color:#8ee0a5;font-weight:bold}
+.wrong-answer{color:#ffbd9b;font-weight:bold}
+#examResult[hidden],#examArea[hidden]{display:none}
 
-body{
-margin:0;
-font-family:Tahoma,Arial,sans-serif;
+/* عارض ملفات PDF داخل المنصة */
+.pdf-viewer{
+display:none;
+position:fixed;
+inset:0;
+z-index:99999;
 background:#071426;
-color:#f4f7ff;
-line-height:1.9;
+padding:10px;
+flex-direction:column;
+gap:10px;
 }
-
-header{
-padding:20px 7%;
-background:#0c1e36;
-border-bottom:1px solid #24466c;
+.pdf-viewer.active{display:flex}
+.pdf-toolbar{
 display:flex;
 justify-content:space-between;
 align-items:center;
 flex-wrap:wrap;
-gap:12px;
-}
-
-.brand{
-font-size:20px;
-font-weight:bold;
-color:#66c7ff;
-}
-
-a{
-color:inherit;
-text-decoration:none;
-}
-
-.back{
-color:#9edcff;
-border:1px solid #3975a5;
-padding:8px 15px;
-border-radius:10px;
-}
-
-main{
-width:min(1050px,90%);
-margin:40px auto;
-}
-
-.hero{
-padding:40px 22px;
-text-align:center;
-border-radius:22px;
-background:linear-gradient(135deg,#102f52,#123d65);
-border:1px solid #28618d;
-}
-
-.hero h1{
-font-size:clamp(26px,5vw,38px);
-margin:0 0 10px;
-color:#8bd7ff;
-}
-
-.hero p{
-color:#c5d9ec;
-margin:5px 0;
-}
-
-.section-title{
-color:#75ceff;
-margin:38px 0 18px;
-font-size:23px;
-}
-
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:17px;
-}
-
-.card{
+gap:10px;
+padding:12px;
 background:#10243d;
 border:1px solid #24466c;
-border-radius:16px;
-padding:22px;
-}
-
-.card h3{
-color:#8bd7ff;
-margin-top:0;
-}
-
-.card p{
-color:#c2d0df;
-}
-
-.status{
-display:inline-block;
-padding:5px 12px;
-border-radius:20px;
-background:#183b5b;
-color:#9edcff;
-font-size:13px;
-}
-
-.empty{
-margin-top:12px;
-padding:15px;
-background:#0c1e36;
-border:1px dashed #3975a5;
 border-radius:12px;
-color:#b9cce0;
+}
+.pdf-toolbar strong{color:#8bd7ff}
+.pdf-actions{display:flex;gap:8px;flex-wrap:wrap}
+.pdf-toolbar a,.pdf-toolbar button{
+background:#1686c4;
+color:white;
+padding:9px 14px;
+border:0;
+border-radius:8px;
+text-decoration:none;
+cursor:pointer;
+font-family:inherit;
+font-size:14px;
+}
+.pdf-toolbar button{background:#a33d4b}
+.pdf-frame{
+flex:1;
+width:100%;
+min-height:0;
+border:0;
+background:white;
+border-radius:10px;
+}
+.pdf-message{
+color:#c5d9ec;
+font-size:13px;
 text-align:center;
 }
-
-footer{
-text-align:center;
-padding:25px;
-color:#91a9c1;
-border-top:1px solid #24466c;
-margin-top:55px;
+@media(max-width:600px){
+.exam-top{align-items:flex-start;flex-direction:column}
+.question-text{font-size:16px}
+.pdf-viewer{padding:6px}
+.pdf-toolbar{align-items:flex-start}
+.pdf-actions{width:100%}
+.pdf-toolbar a,.pdf-toolbar button{flex:1;text-align:center}
 }
 </style>
 </head>
@@ -146,51 +129,88 @@ margin-top:55px;
 <h2 class="section-title">📚 المحاضرات والدروس</h2>
 <section class="grid">
 <article class="card">
-<h3>المحاضرات</h3>
-<p>هنا ستجد شرح المحاضرات بالترتيب.</p>
-<div class="empty">سيتم إضافة المحاضرات لاحقًا</div>
+<h3>الفصل الأول – Fundamentals</h3>
+<p>المحاضرة الأساسية للفصل الأول.</p>
+<a class="file-link" href="files/chapter-1-lecture.pdf" target="_blank">فتح محاضرة Chapter 1 PDF ↗</a>
 </article>
 
 <article class="card">
-<h3>الشرح التفصيلي</h3>
-<p>شرح الموضوعات من الأساس مع أمثلة توضيحية.</p>
-<div class="empty">محتوى الشرح قيد الإضافة</div>
+<h3>الفصل الثاني – المحاضرات</h3>
+<p>أجزاء الفصل الثاني بالترتيب، مع السكشنين 16 و17.</p>
+<div class="file-list">
+<a class="file-link" href="files/chapter-2-part-1.pdf" target="_blank">Chapter 2 – Part 1 ↗</a>
+<a class="file-link" href="files/chapter-2-part-2.pdf" target="_blank">Chapter 2 – Part 2 ↗</a>
+<a class="file-link" href="files/chapter-2-part-3.pdf" target="_blank">Chapter 2 – Part 3 ↗</a>
+<a class="file-link" href="files/chapter-2-part-4.pdf" target="_blank">Chapter 2 – Part 4 ↗</a>
+<a class="file-link" href="files/chapter-2-section-16.pdf" target="_blank">Chapter 2 – Section 16 ↗</a>
+<a class="file-link" href="files/chapter-2-section-17.pdf" target="_blank">Chapter 2 – Section 17 ↗</a>
+</div>
 </article>
+</section>
+
+<h2 class="section-title">📝 المراجعة والسكاشن</h2>
+<section class="grid">
+<article class="card">
+<h3>مراجعة الفصل الأول</h3>
+<p>ملف المراجعة النهائية للفصل الأول.</p>
+<a class="file-link" href="files/chapter-1-final-review.pdf" target="_blank">فتح Final Review PDF ↗</a>
+</article>
+<article class="card">
+<h3>سكشن 1 – Math Zero</h3>
+<p>ملف السكشن الإضافي الخاص بالفصل الأول.</p>
+<a class="file-link" href="files/chapter-1-section-1-ta.pdf" target="_blank">فتح Section 1 PDF ↗</a>
+</article>
+</section>
+
+<h2 class="section-title">📖 بنك الأسئلة – 120 سؤالًا</h2>
+<section class="card">
+<p>بنك الأسئلة مقسّم إلى أربعة ملفات، كل ملف يحتوي على 30 سؤالًا مع الإجابات والحلول التفصيلية.</p>
+<div class="file-list">
+<a class="file-link" href="files/question-bank-1-30-detailed-solutions.pdf" target="_blank">الأسئلة 1–30 – الحلول التفصيلية ↗</a>
+<a class="file-link" href="files/question-bank-31-60-detailed-solutions.pdf" target="_blank">الأسئلة 31–60 – الحلول التفصيلية ↗</a>
+<a class="file-link" href="files/question-bank-61-90-detailed-solutions.pdf" target="_blank">الأسئلة 61–90 – الحلول التفصيلية ↗</a>
+<a class="file-link" href="files/question-bank-91-120-detailed-solutions.pdf" target="_blank">الأسئلة 91–120 – الحلول التفصيلية ↗</a>
+<a class="file-link" href="files/question-bank-120-original.pdf" target="_blank">ملف بنك الأسئلة الأصلي ↗</a>
+</div>
 </section>
 
 <h2 class="section-title">🎥 فيديوهات الشرح</h2>
 <section class="card">
-<p>فيديوهات تساعدك على فهم الدروس ومراجعة المحاضرات.</p>
-<div class="empty">سيتم إضافة فيديوهات الشرح وروابطها لاحقًا</div>
+<p>مساحة مخصصة لفيديوهات شرح المحاضرات.</p>
+<div class="empty">لم يتم توفير روابط فيديو ضمن الملفات الحالية؛ أضف رابط الفيديو عند نشره.</div>
 </section>
 
-<h2 class="section-title">📁 ملفات المادة</h2>
-<section class="grid">
-<article class="card">
-<h3>ملفات المحاضرات</h3>
-<p>ملفات PDF وصور المحاضرات.</p>
-<div class="empty">سيتم إضافة الملفات لاحقًا</div>
-</article>
-
-<article class="card">
-<h3>المراجع والملخصات</h3>
-<p>مراجع وملخصات تساعدك في المذاكرة.</p>
-<div class="empty">سيتم إضافة المراجع لاحقًا</div>
-</article>
+<h2 class="section-title">⏱️ الامتحان الشامل – 30 سؤالًا</h2>
+<section class="card exam-intro">
+<p><strong>الزمن:</strong> 90 دقيقة &nbsp; | &nbsp; <strong>عدد الأسئلة:</strong> 30 سؤال اختيار من متعدد</p>
+<p>ابدأ الامتحان لتشغيل المؤقت. اختر إجابة واحدة لكل سؤال، ويمكنك تعديل إجاباتك قبل التسليم. لن تظهر الإجابات الصحيحة أو الشرح إلا بعد تسليم الامتحان.</p>
+<div class="exam-actions">
+<button id="startExam" class="action-btn">ابدأ الامتحان</button>
+<a class="file-link" href="files/exam-30-questions-original.pdf" target="_blank">ملف أسئلة الامتحان الأصلي PDF ↗</a>
+</div>
+<div id="examStatus" class="empty">الامتحان لم يبدأ بعد.</div>
+<div id="examArea" hidden>
+<div class="exam-top">
+<div id="timer" class="timer">90:00</div>
+<div id="progressText">تمت الإجابة عن 0 من 30</div>
+</div>
+<div id="questions"></div>
+<button id="submitExam" class="action-btn submit-btn">تسليم الامتحان وتصحيح الإجابات</button>
+</div>
+<div id="examResult" aria-live="polite"></div>
 </section>
 
-<h2 class="section-title">✍️ التدريبات والاختبارات</h2>
+<h2 class="section-title">📎 ملفات الامتحان</h2>
 <section class="grid">
 <article class="card">
-<h3>التدريبات</h3>
-<p>مسائل وتطبيقات للتدرب على موضوعات المادة.</p>
-<div class="empty">سيتم إضافة التدريبات لاحقًا</div>
+<h3>نموذج الأسئلة</h3>
+<p>النسخة الأصلية للامتحان المكوّن من 30 سؤالًا.</p>
+<a class="file-link" href="files/exam-30-questions-original.pdf" target="_blank">فتح الأسئلة ↗</a>
 </article>
-
-<article class="card">
-<h3>اختبارات المراجعة</h3>
-<p>اختبر فهمك واستعد للامتحانات.</p>
-<div class="empty">سيتم إضافة الاختبارات لاحقًا</div>
+<article class="card" id="solutionsOriginalCard" hidden>
+<h3>الحلول النموذجية</h3>
+<p>ملف الحلول التفصيلية الأصلي للمراجعة بعد تسليم الامتحان.</p>
+<a class="file-link" href="files/exam-30-solutions-original.pdf" target="_blank">فتح الحلول الأصلية ↗</a>
 </article>
 </section>
 
@@ -199,6 +219,208 @@ margin-top:55px;
 <footer>
 ABDELWAHAB SAYED – المنصة التعليمية
 </footer>
+
+<!-- نافذة عرض ملفات PDF -->
+<div class="pdf-viewer" id="pdfViewer" role="dialog" aria-modal="true" aria-label="عارض ملفات PDF">
+<div class="pdf-toolbar">
+<strong id="pdfTitle">عرض ملف PDF</strong>
+<div class="pdf-actions">
+<a id="pdfOpen" href="#" target="_blank" rel="noopener">فتح خارجي ↗</a>
+<a id="pdfDownload" href="#" download>تحميل PDF ↓</a>
+<button type="button" id="pdfClose">إغلاق ✕</button>
+</div>
+</div>
+<iframe id="pdfFrame" class="pdf-frame" title="عرض ملف PDF"></iframe>
+<div class="pdf-message">إذا لم يظهر الملف داخل النافذة، استخدم زر «فتح خارجي» أو «تحميل PDF».</div>
+</div>
+
+<script>
+const examQuestions = [
+{"prompt":"3(2x - 1) - 4 ≤ 2(x + 5)","choices":["x ≤ 17/4","x ≥ 17/4","x ≤ 4","x ≥ 4"],"answer":0,"explanation":"نفك الأقواس: 6x − 3 − 4 ≤ 2x + 10، إذن 6x − 7 ≤ 2x + 10. ننقل الحدود: 4x ≤ 17. بالقسمة على 4: x ≤ 17/4."},
+{"prompt":"-5 < 2x + 1 ≤ 9","choices":["-3 < x ≤ 4","-3 ≤ x < 4","-2 < x ≤ 5","-3 < x < 4"],"answer":0,"explanation":"نطرح 1 من الأطراف: −6 < 2x ≤ 8. نقسم الأطراف على 2 (موجب فلا تتغير الإشارات): −3 < x ≤ 4."},
+{"prompt":"(2x - 3)/4 - (x + 1)/3 ≥ 1","choices":["x ≥ 25/2","x ≤ 25/2","x ≥ 27","x ≤ 27"],"answer":0,"explanation":"نضرب في المضاعف المشترك 12: 3(2x−3) − 4(x+1) ≥ 12. بالتبسيط: 6x−9−4x−4 ≥ 12، أي 2x−13 ≥ 12. إذن 2x ≥ 25 ومنها x ≥ 25/2."},
+{"prompt":"(5 - 2x)/3 ≤ (x + 4)/2","choices":["x ≥ -2/7","x ≤ -2/7","x ≥ 2/7","x ≤ 2/7"],"answer":0,"explanation":"نضرب في 6: 2(5−2x) ≤ 3(x+4). ينتج 10−4x ≤ 3x+12، ثم −7x ≤ 2. بالقسمة على −7 نعكس الإشارة: x ≥ −2/7."},
+{"prompt":"|2x - 3| < 5","choices":["-1 < x < 4","-4 < x < 1","x < -1 or x > 4","-1 ≤ x ≤ 4"],"answer":0,"explanation":"نحوّل القيمة المطلقة إلى متباينة مركبة: −5 < 2x−3 < 5. نضيف 3: −2 < 2x < 8. نقسم على 2: −1 < x < 4."},
+{"prompt":"4 - 3(2x - 1) > 2x + 7","choices":["x < 0","x > 0","x < -1/2","x > 1/2"],"answer":0,"explanation":"نفك الأقواس: 4−6x+3 > 2x+7، أي 7−6x > 2x+7. ننقل الحدود: −8x > 0. بالقسمة على −8 نعكس الإشارة: x < 0."},
+{"prompt":"-2 ≤ 3x + 1 < 10","choices":["-1 ≤ x < 3","-1 < x ≤ 3","-2 ≤ x < 10","-1 ≤ x ≤ 3"],"answer":0,"explanation":"نطرح 1 من الأطراف: −3 ≤ 3x < 9. نقسم على 3: −1 ≤ x < 3."},
+{"prompt":"7 - 4(2x - 1) ≥ 3x + 16","choices":["x ≤ -5/11","x ≥ -5/11","x ≤ 5/11","x ≥ 5/11"],"answer":0,"explanation":"نفك الأقواس: 7−8x+4 ≥ 3x+16، أي 11−8x ≥ 3x+16. ينتج −11x ≥ 5. بالقسمة على −11 نعكس الإشارة: x ≤ −5/11."},
+{"prompt":"x² - 5x + 6 < 0","choices":["(-∞, 2) ∪ (3, ∞)","(2, 3)","[2, 3]","(-∞, 2] ∪ [3, ∞)"],"answer":1,"explanation":"نحلل: (x−2)(x−3) < 0. النقطتان الحرجتان 2 و3. حاصل الضرب سالب بين الجذرين، وبما أن المتباينة صارمة لا نضم الطرفين؛ الحل (2, 3)."},
+{"prompt":"x² - 7x + 10 ≥ 0","choices":["(2, 5)","(-∞, 2] ∪ [5, ∞)","[2, 5]","(-∞, 2) ∪ (5, ∞)"],"answer":1,"explanation":"نحلل: (x−2)(x−5) ≥ 0. يكون حاصل الضرب غير سالب خارج الفترة بين الجذرين، ومع وجود المساواة نضم الجذرين: (−∞,2] ∪ [5,∞)."},
+{"prompt":"-2x² + 8x - 6 > 0","choices":["(-∞, 1) ∪ (3, ∞)","(1, 3)","[1, 3]","(-∞, 1] ∪ [3, ∞)"],"answer":1,"explanation":"نقسم على −2 فنعكس الإشارة: x²−4x+3 < 0. نحلل: (x−1)(x−3)<0، فيكون المقدار سالبًا بين الجذرين: (1,3)."},
+{"prompt":"x² + 4x + 4 ≤ 0","choices":["(-∞, -2)","{-2}","(-∞, -2]","ℝ"],"answer":1,"explanation":"نكتبها مربعًا كاملًا: (x+2)² ≤ 0. مربع أي عدد غير سالب، ولا يساوي صفرًا إلا عندما x=−2؛ إذن مجموعة الحل هي {−2}."},
+{"prompt":"x² + 2x + 5 > 0","choices":["(-∞, -1) ∪ (-1, ∞)","(-∞, 0)","ℝ","∅"],"answer":2,"explanation":"المميز Δ=b²−4ac=2²−4(1)(5)=−16<0. لا توجد جذور حقيقية، ومعامل x² موجب؛ لذلك المقدار موجب دائمًا لكل x حقيقي، والحل ℝ."},
+{"prompt":"3x² - 12x + 12 ≥ 0","choices":["ℝ","ℝ \\ {2}","{2}","∅"],"answer":0,"explanation":"نقسم على 3: x²−4x+4 ≥ 0، أي (x−2)² ≥ 0. المربع غير سالب دائمًا لكل عدد حقيقي؛ إذن الحل ℝ."},
+{"prompt":"3x² + kx + 12 = 0: repeated real root","choices":["k = ±12","k = ±6","k = 12 only","k = -12 only"],"answer":0,"explanation":"لوجود جذر حقيقي مكرر يجب أن Δ=0. إذن k²−4(3)(12)=0، ومنها k²−144=0، وبالتالي k=±12."},
+{"prompt":"x² - 6x + k = 0 has two distinct real roots","choices":["k < 9","k > 9","k = 9","k ≥ 9"],"answer":0,"explanation":"لوجود جذرين حقيقيين مختلفين يجب Δ>0. نحسب 36−4k>0، أي −4k>−36. بالقسمة على −4 نعكس الإشارة: k<9."},
+{"prompt":"(x - 1)(x + 4) ≤ 2x + 8","choices":["[-4, 3]","(-∞, -4] ∪ [3, ∞)","(-4, 3)","[-4, 3] ∪ {0}"],"answer":0,"explanation":"نفك الأقواس وننقل: x²+3x−4 ≤ 2x+8، فتكون x²+x−12≤0. نحلل: (x+4)(x−3)≤0؛ الحل بين الجذرين مع ضمهما: [−4,3]."},
+{"prompt":"quadratic with Δ < 0 and leading coefficient a > 0","choices":["Always negative","Always positive","Sometimes positive and negative","Equal to zero at two points"],"answer":1,"explanation":"إذا كان Δ<0 فلا توجد نقاط تقاطع حقيقية مع محور x. ومع a>0 يكون القطع المكافئ مفتوحًا لأعلى؛ لذلك يظل المقدار موجبًا دائمًا."},
+{"prompt":"(x² - 9) / (x - 1) > 0","choices":["(-3, 1) ∪ (3, ∞)","(-∞, -3) ∪ (1, 3)","[-3, 1) ∪ (3, ∞)","(-∞, -3] ∪ (1, 3]"],"answer":0,"explanation":"نحلل البسط: (x−3)(x+3)/(x−1). النقاط الحرجة −3 و1 و3، مع استبعاد 1. بجدول الإشارة تكون الفترات الموجبة (−3,1) و(3,∞)، والجذور مستبعدة لأن المتباينة صارمة."},
+{"prompt":"(x - 2) / (x + 3) ≤ 0","choices":["(-∞, -3) ∪ [2, ∞)","(-3, 2]","[-3, 2]","(-∞, 2]"],"answer":1,"explanation":"النقطة −3 تصفّر المقام فتُستبعد، والنقطة 2 تصفّر البسط فتُضم لأن هناك ≤. تكون الإشارة سالبة بينهما؛ الحل (−3,2]."},
+{"prompt":"(x² - 4) / (x - 2) > 0","choices":["(-∞, -2)","(-2, 2) ∪ (2, ∞)","(-2, 2]","(-∞, -2) ∪ (2, ∞)"],"answer":1,"explanation":"نحلل البسط: (x−2)(x+2). مع الشرط x≠2 يُختزل التعبير إلى x+2>0، أي x>−2، لكن x=2 يظل مستبعدًا من المجال. الحل (−2,2)∪(2,∞)."},
+{"prompt":"domain of f(x)=(x+1)/(x²−9)","choices":["ℝ","ℝ \\ {-3, 3}","ℝ \\ {3}","ℝ \\ {-3}"],"answer":1,"explanation":"مجال الدالة يستبعد أصفار المقام. نحل x²−9=0 فنحصل على x=±3. إذن المجال ℝ\\{−3,3}."},
+{"prompt":"(x - 1) / (x - 4) < 0","choices":["(-∞, 1) ∪ (4, ∞)","(1, 4)","[1, 4)","(1, 4]"],"answer":1,"explanation":"النقطتان الحرجتان 1 (صفر البسط) و4 (صفر المقام). تكون النسبة سالبة بينهما؛ لا نضم 1 لأن المتباينة صارمة، ولا نضم 4 لأنه يصفر المقام. الحل (1,4)."},
+{"prompt":"(x² - 1) / (x + 2) ≥ 0","choices":["(-2, -1] ∪ [1, ∞)","[-2, -1] ∪ [1, ∞)","(-∞, -2) ∪ [-1, 1]","(-2, 1]"],"answer":0,"explanation":"نحلل البسط: (x−1)(x+1)، والنقاط الحرجة −2 (مقام مستبعد) و−1 و1 (صفرا البسط). بجدول الإشارة نأخذ الفترات غير السالبة: (−2,−1] ∪ [1,∞)."},
+{"prompt":"(x - 2)²(x + 1) > 0","choices":["(-1, 2)","(-∞, -1)","(-1, 2) ∪ (2, ∞)","(-1, ∞) \\ {2}"],"answer":3,"explanation":"العامل (x−2)² موجب أو صفر، ويساوي صفرًا عند x=2. لكي يكون حاصل الضرب موجبًا يلزم x+1>0، أي x>−1، مع استبعاد x=2 حتى لا يصبح الناتج صفرًا. الحل (−1,∞)\\{2}."},
+{"prompt":"x² - 4x + 3 ≤ 0","choices":["[1, 3]","(-∞, 1] ∪ [3, ∞)","(1, 3)","(-∞, 1) ∪ (3, ∞)"],"answer":0,"explanation":"نحلل: (x−1)(x−3)≤0. يكون حاصل الضرب سالبًا أو صفرًا بين الجذرين، ومع ≤ نضم الطرفين: [1,3]."},
+{"prompt":"x² + px + 16 = 0 has no real roots","choices":["-8 < p < 8","p > 8 only","p < -8 only","p = ±8"],"answer":0,"explanation":"لا توجد جذور حقيقية عندما Δ<0. إذن p²−4(1)(16)<0، أي p²−64<0. نحلها: (p−8)(p+8)<0، وبالتالي −8<p<8."},
+{"prompt":"(x + 2)(x - 5) < 0","choices":["(-∞, -2) ∪ (5, ∞)","(-2, 5)","[-2, 5]","(-∞, 5)"],"answer":1,"explanation":"الجذران −2 و5. حاصل ضرب العاملين يكون سالبًا بين الجذرين، وبما أن المتباينة صارمة نستبعد الطرفين: (−2,5)."},
+{"prompt":"(x² - 5x + 6) / (x² - 1) ≥ 0","choices":["(-∞, -1) ∪ (1, 2] ∪ [3, ∞)","(-1, 1) ∪ [2, 3]","(-∞, -1] ∪ [1, 2] ∪ [3, ∞)","(-∞, 1) ∪ [2, 3]"],"answer":0,"explanation":"نحلل: [(x−2)(x−3)]/[(x−1)(x+1)]. النقاط −1 و1 تُستبعد لأنها تصفّر المقام، و2 و3 تُضمان لأنها تصفّر البسط. بجدول الإشارة تكون الفترات غير السالبة (−∞,−1) ∪ (1,2] ∪ [3,∞)."},
+{"prompt":"(x² - 1)(x - 4) < 0","choices":["(-∞, -1) ∪ (1, 4)","(-1, 1) ∪ (4, ∞)","(-∞, -1] ∪ [1, 4]","(-1, 4)"],"answer":0,"explanation":"نحلل: (x−1)(x+1)(x−4)<0. النقاط الحرجة −1 و1 و4. بفحص الإشارة تكون سالبة على (−∞,−1) و(1,4). لا نضم الجذور لأن المتباينة صارمة."}
+];
+
+let started=false,submitted=false,secondsLeft=90*60,clock=null;
+const answers={};
+const startBtn=document.getElementById('startExam');
+const examArea=document.getElementById('examArea');
+const questionsEl=document.getElementById('questions');
+const timerEl=document.getElementById('timer');
+const progressEl=document.getElementById('progressText');
+const statusEl=document.getElementById('examStatus');
+const resultEl=document.getElementById('examResult');
+
+function renderQuestions(){
+questionsEl.innerHTML=examQuestions.map((q,i)=>`
+<article class="question-card" id="question-${i}">
+<h3>السؤال ${i+1} من 30</h3>
+<div class="question-text">${q.prompt}</div>
+<div>${q.choices.map((choice,j)=>`
+<label class="choice">
+<input type="radio" name="q${i}" value="${j}" ${answers[i]===j?'checked':''} ${submitted?'disabled':''}>
+<span><b>${String.fromCharCode(65+j)})</b> ${choice}</span>
+</label>`).join('')}
+</div>
+</article>`).join('');
+
+questionsEl.querySelectorAll('input[type=radio]').forEach(input=>{
+input.addEventListener('change',()=>{
+if(submitted)return;
+const idx=Number(input.name.slice(1));
+answers[idx]=Number(input.value);
+updateProgress();
+});
+});
+}
+
+function updateProgress(){
+progressEl.textContent=`تمت الإجابة عن ${Object.keys(answers).length} من 30`;
+}
+
+function showTime(){
+const m=String(Math.floor(secondsLeft/60)).padStart(2,'0');
+const s=String(secondsLeft%60).padStart(2,'0');
+timerEl.textContent=`${m}:${s}`;
+timerEl.classList.toggle('warning',secondsLeft<=300);
+}
+
+function startExam(){
+if(started)return;
+started=true;
+startBtn.disabled=true;
+statusEl.textContent='الامتحان جارٍ الآن. سلّم إجاباتك قبل انتهاء الوقت.';
+examArea.hidden=false;
+renderQuestions();
+updateProgress();
+showTime();
+clock=setInterval(()=>{
+secondsLeft--;
+showTime();
+if(secondsLeft<=0){
+clearInterval(clock);
+submitExam(true);
+}
+},1000);
+}
+
+function submitExam(auto=false){
+if(!started||submitted)return;
+const unanswered=examQuestions.length-Object.keys(answers).length;
+if(!auto&&!confirm(`هل تريد تسليم الامتحان الآن؟ لديك ${unanswered} سؤالًا بلا إجابة. بعد التسليم لن تتمكن من التعديل.`))return;
+
+submitted=true;
+clearInterval(clock);
+let correct=0;
+examQuestions.forEach((q,i)=>{if(answers[i]===q.answer)correct++;});
+const wrong=Object.keys(answers).length-correct;
+const pct=Math.round(correct/30*100);
+
+statusEl.textContent=auto?'انتهى الوقت وتم تسليم الامتحان تلقائيًا.':'تم تسليم الامتحان بنجاح.';
+document.getElementById('solutionsOriginalCard').hidden=false;
+startBtn.disabled=true;
+renderQuestions();
+document.querySelectorAll('#questions input').forEach(el=>el.disabled=true);
+document.getElementById('submitExam').disabled=true;
+resultEl.hidden=false;
+
+resultEl.innerHTML=`
+<div class="result-summary">
+<div class="result-score">نتيجتك: ${correct} / 30 (${pct}%)</div>
+<p>الإجابات الصحيحة: <b>${correct}</b> &nbsp; | &nbsp; الخاطئة: <b>${wrong}</b> &nbsp; | &nbsp; غير المجابة: <b>${unanswered}</b></p>
+<p>تم إظهار الإجابات الصحيحة والحلول التفصيلية بعد التسليم فقط.</p>
+</div>
+<h3 class="section-title">مراجعة الإجابات والحلول</h3>
+${examQuestions.map((q,i)=>{
+const picked=answers[i];
+const ok=picked===q.answer;
+return `<article class="question-card">
+<h3>السؤال ${i+1}</h3>
+<div class="question-text">${q.prompt}</div>
+<p class="${ok?'correct-answer':'wrong-answer'}">${picked===undefined?'لم تختر إجابة':(ok?'إجابتك صحيحة':'إجابتك غير صحيحة')}</p>
+<p class="correct-answer">الإجابة الصحيحة: ${String.fromCharCode(65+q.answer)}) ${q.choices[q.answer]}</p>
+<div class="solution"><b>خطوات الحل:</b><br>${q.explanation}</div>
+</article>`;
+}).join('')}
+<p><a class="file-link" href="files/exam-30-solutions-original.pdf" target="_blank">فتح ملف الحلول النموذجية الأصلي PDF ↗</a></p>`;
+
+document.getElementById('examResult').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+startBtn.addEventListener('click',startExam);
+document.getElementById('submitExam').addEventListener('click',()=>submitExam(false));
+
+/* التحكم في عارض PDF */
+const pdfViewer=document.getElementById('pdfViewer');
+const pdfFrame=document.getElementById('pdfFrame');
+const pdfTitle=document.getElementById('pdfTitle');
+const pdfOpen=document.getElementById('pdfOpen');
+const pdfDownload=document.getElementById('pdfDownload');
+
+function openPDF(url,title){
+pdfTitle.textContent=title||'عرض ملف PDF';
+pdfFrame.src=url;
+pdfOpen.href=url;
+pdfDownload.href=url;
+pdfViewer.classList.add('active');
+document.body.style.overflow='hidden';
+}
+
+function closePDF(){
+pdfViewer.classList.remove('active');
+pdfFrame.src='about:blank';
+document.body.style.overflow='';
+}
+
+document.addEventListener('click',function(e){
+const link=e.target.closest('a[href]');
+if(!link)return;
+
+const href=link.getAttribute('href')||'';
+if(!/\.pdf(?:$|[?#])/i.test(href))return;
+
+/* السماح بفتح الرابط في تبويب جديد عند الضغط المطوّل أو مع Ctrl */
+if(e.ctrlKey||e.metaKey||e.shiftKey||e.button!==0)return;
+
+e.preventDefault();
+openPDF(link.href,link.textContent.trim());
+});
+
+document.getElementById('pdfClose').addEventListener('click',closePDF);
+
+document.addEventListener('keydown',function(e){
+if(e.key==='Escape'&&pdfViewer.classList.contains('active')){
+closePDF();
+}
+});
+</script>
 
 </body>
 </html>
