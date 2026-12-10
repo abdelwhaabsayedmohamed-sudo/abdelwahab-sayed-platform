@@ -498,6 +498,83 @@ button{cursor:pointer;color:inherit}
   transform:translateY(-3px);
   box-shadow:0 0 23px #00d9ff;
 }
+
+/* محادثة ABDELWAHAB AI */
+.assistant h3{letter-spacing:.4px}
+.chat-log{
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  max-height:310px;
+  overflow-y:auto;
+  padding:8px 5px;
+  margin:10px 0;
+  text-align:right;
+  direction:rtl;
+}
+.chat-message{
+  max-width:95%;
+  padding:10px 12px;
+  border-radius:14px;
+  line-height:1.7;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font-size:14px;
+}
+.chat-message.user{
+  align-self:flex-start;
+  color:#fff;
+  background:#0754bb;
+  border:1px solid #159bff;
+}
+.chat-message.bot{
+  align-self:flex-end;
+  color:#10213d;
+  background:#e6f1ff;
+  border:1px solid #8acfff;
+}
+.chat-message.pending{opacity:.75;font-style:italic}
+.assistant-form{
+  display:flex;
+  margin-top:12px;
+  border:1px solid #087cff;
+  border-radius:25px;
+  overflow:hidden;
+}
+.assistant-form input{
+  min-width:0;
+  flex:1;
+  background:#03132d;
+  border:0;
+  padding:12px;
+  color:white;
+  outline:0;
+}
+.assistant-form button{
+  border:0;
+  background:#075bea;
+  padding:0 16px;
+  font-size:21px;
+}
+.assistant-form button:disabled{opacity:.55;cursor:wait}
+.assistant-hint{font-size:12px;color:#c7d8f4;line-height:1.6;margin:8px 2px}
+.assistant-page{margin-top:15px}
+.assistant-page .chat-log{
+  min-height:220px;
+  max-height:430px;
+  background:#03132d;
+  border:1px solid #075fbd;
+  border-radius:16px;
+  padding:14px;
+}
+.assistant-page .assistant-form{max-width:100%;margin-top:12px}
+.assistant-page .assistant-form input{font-size:16px}
+.assistant-page .assistant-form button{padding:12px 22px}
+.quick{cursor:pointer}
+@media(max-width:850px){
+  .assistant-page .chat-log{min-height:180px}
+}
+
 </style>
 </head>
 
@@ -524,19 +601,23 @@ button{cursor:pointer;color:inherit}
 
   <!-- المساعد الجانبي الأيسر -->
   <aside class="assistant">
-    <h3>المساعد الذكي</h3>
+    <h3>ABDELWAHAB AI 🤖</h3>
     <div class="bot">🤖</div>
-    <div class="bubble">مرحبًا بك يا بطل!<br>كيف يمكنني مساعدتك اليوم؟</div>
-
-    <button class="quick"><span>💡</span> شرح موضوع جديد</button>
-    <button class="quick"><span>▦</span> حل مسألة</button>
-    <button class="quick"><span>📊</span> اختبار مستواي</button>
-    <button class="quick"><span>ⓘ</span> معلومات عن المنصة</button>
-
-    <div class="ask">
-      <input id="question" placeholder="اكتب سؤالك هنا...">
-      <button id="send" aria-label="إرسال">➤</button>
+    <div class="bubble">مرحبًا بك! أنا مساعدك التعليمي. اكتب سؤالك وسأحاول مساعدتك.</div>
+    <div class="chat-log" id="side-chat-log" aria-live="polite">
+      <div class="chat-message bot">أهلًا بك! اسألني عن الدراسة أو البرمجة أو أي موضوع تحتاج إلى فهمه.</div>
     </div>
+
+    <button class="quick" type="button" data-prompt="اشرح لي موضوعًا جديدًا خطوة بخطوة."><span>💡</span> شرح موضوع جديد</button>
+    <button class="quick" type="button" data-prompt="ساعدني في حل مسألة، واشرح خطوات الحل بالتفصيل."><span>▦</span> حل مسألة</button>
+    <button class="quick" type="button" data-prompt="اختبر مستواي بأسئلة مناسبة للمعلومات التي درستها."><span>📊</span> اختبار مستواي</button>
+    <button class="quick" type="button" data-prompt="عرّفني بأقسام منصة البشمهندس عبدالوهاب سيد التعليمية."><span>ⓘ</span> معلومات عن المنصة</button>
+
+    <form class="assistant-form" data-chat-log="side-chat-log">
+      <input name="message" id="side-question" autocomplete="off" placeholder="اكتب سؤالك هنا..." required>
+      <button type="submit" aria-label="إرسال">➤</button>
+    </form>
+    <p class="assistant-hint">قد تختلف الإجابات حسب توفر خدمة الذكاء الاصطناعي.</p>
   </aside>
 
   <!-- المحتوى الرئيسي -->
@@ -718,12 +799,84 @@ document.getElementById('theme').addEventListener('click',()=>{
   document.documentElement.classList.toggle('light');
 });
 
-/* رسالة المساعد */
-document.getElementById('send').addEventListener('click',()=>{
-  const q=document.getElementById('question');
-  if(q.value.trim()){
-    alert('المساعد الذكي قيد التجهيز.');
-    q.value='';
+/* الاتصال بمساعد ABDELWAHAB AI عبر Cloudflare Worker */
+const AI_URL = "https://abdelwhaab-ai-assistant.abdelwahabsayedmohamed.workers.dev/";
+
+function addChatMessage(log, text, sender, extraClass=""){
+  const message=document.createElement("div");
+  message.className=`chat-message ${sender} ${extraClass}`.trim();
+  message.textContent=text;
+  log.appendChild(message);
+  log.scrollTop=log.scrollHeight;
+  return message;
+}
+
+async function sendAssistantMessage(text, logId, form){
+  const question=text.trim();
+  if(!question || form.dataset.busy==="true") return;
+
+  const log=document.getElementById(logId);
+  if(!log) return;
+
+  const input=form.querySelector('input[name="message"]');
+  const submit=form.querySelector('button[type="submit"]');
+  addChatMessage(log, question, "user");
+
+  form.dataset.busy="true";
+  if(input) input.disabled=true;
+  if(submit) submit.disabled=true;
+
+  const pending=addChatMessage(log, "جاري التفكير والرد عليك...", "bot", "pending");
+
+  try{
+    const response=await fetch(AI_URL,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({message:question})
+    });
+
+    let data={};
+    try{ data=await response.json(); }catch(error){}
+
+    if(!response.ok){
+      throw new Error(data.error || `تعذر الاتصال بالخدمة (HTTP ${response.status}).`);
+    }
+    if(!data.success){
+      throw new Error(data.error || "لم تصل إجابة من المساعد. حاول مرة أخرى.");
+    }
+
+    pending.remove();
+    addChatMessage(log, data.answer || "وصل رد فارغ من المساعد.", "bot");
+  }catch(error){
+    pending.remove();
+    addChatMessage(log, `عذرًا، لم أتمكن من الحصول على رد. ${error.message || "تحقق من الاتصال وحاول مرة أخرى."}`, "bot");
+  }finally{
+    form.dataset.busy="false";
+    if(input){
+      input.disabled=false;
+      input.value="";
+      input.focus();
+    }
+    if(submit) submit.disabled=false;
+  }
+}
+
+/* استقبال الإرسال من محادثة الشريط الجانبي أو صفحة المساعد */
+document.addEventListener("submit",event=>{
+  const form=event.target.closest(".assistant-form");
+  if(!form) return;
+  event.preventDefault();
+  const input=form.querySelector('input[name="message"]');
+  sendAssistantMessage(input ? input.value : "", form.dataset.chatLog, form);
+});
+
+/* الأزرار السريعة ترسل طلبًا جاهزًا إلى المساعد */
+document.addEventListener("click",event=>{
+  const quick=event.target.closest(".quick[data-prompt]");
+  if(!quick) return;
+  const sideForm=document.querySelector('.assistant-form[data-chat-log="side-chat-log"]');
+  if(sideForm){
+    sendAssistantMessage(quick.dataset.prompt, "side-chat-log", sideForm);
   }
 });
 
@@ -746,9 +899,18 @@ const views={
   `,
 
   assistant:`
-    <h2>المساعد الذكي 🤖</h2>
-    <p>قسم المساعدة التعليمية. يمكن أن يساعدك مستقبلًا في فهم الدروس وتبسيط المعلومات والتدرب على حل المسائل.</p>
-    <div class="view-item"><strong>المساعد الذكي قيد التجهيز</strong>سيتم تفعيل المحادثة والإجابات التعليمية في مرحلة لاحقة.</div>
+    <h2>ABDELWAHAB AI 🤖</h2>
+    <p>مساعدك الذكي للتعلم والشرح وحل المسائل والبرمجة. اكتب سؤالك في المحادثة التالية.</p>
+    <div class="assistant-page">
+      <div class="chat-log" id="page-chat-log" aria-live="polite">
+        <div class="chat-message bot">مرحبًا بك في ABDELWAHAB AI. كيف أستطيع مساعدتك اليوم؟</div>
+      </div>
+      <form class="assistant-form" data-chat-log="page-chat-log">
+        <input name="message" id="page-question" autocomplete="off" placeholder="اكتب سؤالك هنا..." required>
+        <button type="submit" aria-label="إرسال">إرسال ➤</button>
+      </form>
+      <p class="assistant-hint">لا تضع أي كلمات مرور أو بيانات شخصية. تعتمد الإجابة على توفر خدمة الذكاء الاصطناعي والاتصال بالإنترنت.</p>
+    </div>
   `,
 
   library:`
