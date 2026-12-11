@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript Academy | ABDELWAHAB SAYED</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Tahoma,Arial,sans-serif;background:#071426;color:#e8f1ff;line-height:1.9}
+header{background:#0c203b;border-bottom:1px solid #1c4165;padding:22px 7%}
+header a{color:#55d6ff;text-decoration:none}
+.hero{padding:55px 7%;background:linear-gradient(135deg,#102d50,#071426)}
+.hero h1{color:#f7df55;font-size:36px;margin-bottom:12px}
+.hero p{color:#c5d5e8;max-width:750px}
+.container{width:86%;max-width:1050px;margin:35px auto}
+.card{background:#10233d;border:1px solid #1c4165;border-radius:15px;padding:25px;margin-bottom:24px}
+h2{color:#f7df55;margin-bottom:15px}
+h3{color:#ffe98a;margin:18px 0 8px}
+p,li{color:#d0dced}
+ul,ol{padding-right:25px}
+.code{direction:ltr;text-align:left;white-space:pre-wrap;overflow-x:auto;background:#050e1b;color:#a9edff;border:1px solid #234665;border-radius:10px;padding:18px;margin:14px 0;font-family:Consolas,monospace;font-size:14px}
+.note{background:#102f43;border-right:4px solid #f7df55;padding:14px;border-radius:8px;margin-top:15px}
+.lesson-tag{display:inline-block;background:#49451d;color:#ffe98a;padding:4px 12px;border-radius:20px;margin-bottom:12px}
+.exercise{background:#142c46;border:1px dashed #f7df55;border-radius:10px;padding:18px;margin-top:15px}
+footer{text-align:center;padding:25px;color:#91a9c4;border-top:1px solid #1c4165}
+@media(max-width:600px){.hero h1{font-size:29px}.container{width:92%}.card{padding:18px}}
+</style>
+</head>
+<body>
+
+<header>
+<a href="../index.html">← العودة إلى أكاديمية البرمجة</a>
+</header>
+
+<section class="hero">
+<h1>JavaScript Academy ⚡</h1>
+<p>تعلم JavaScript من الصفر، واجعل صفحات الويب تفاعلية وابدأ بناء تطبيقات الويب الحديثة.</p>
+</section>
+
+<main class="container">
+
+<section class="card">
+<h2>مرحباً بك في مسار JavaScript</h2>
+<p>
+JavaScript هي لغة برمجة تُستخدم لإضافة التفاعل والسلوك إلى صفحات الويب.
+يمكنك من خلالها التعامل مع الأزرار والنماذج والبيانات وبناء تطبيقات متكاملة.
+</p>
+<h3>ماذا ستتعلم؟</h3>
+<ul>
+<li>أساسيات JavaScript وطريقة تشغيلها.</li>
+<li>Variables و Data Types.</li>
+<li>Operators و Conditions.</li>
+<li>Loops و Functions.</li>
+<li>Arrays و Objects.</li>
+<li>DOM و Events.</li>
+<li>Modern JavaScript و ES6.</li>
+<li>Asynchronous JavaScript و APIs.</li>
+<li>مشروعات عملية متدرجة.</li>
+</ul>
+</section>
+
+<section class="card">
+<span class="lesson-tag">الدرس الأول</span>
+<h2>مقدمة إلى JavaScript</h2>
+
+<h3>1. ما هي JavaScript؟</h3>
+<p>
+JavaScript لغة برمجة تجعل صفحات الويب تفاعلية.
+مثلاً عندما تضغط على زر في صفحة ويب فيظهر لك تنبيه أو تتغير بيانات الصفحة، يمكن أن تكون JavaScript مسؤولة عن ذلك.
+</p>
+
+<h3>2. الفرق بين HTML و CSS و JavaScript</h3>
+<ul>
+<li><b>HTML:</b> بناء محتوى الصفحة وعناصرها.</li>
+<li><b>CSS:</b> تصميم الصفحة وتنسيق ألوانها وأشكالها.</li>
+<li><b>JavaScript:</b> إضافة التفاعل والوظائف البرمجية.</li>
+</ul>
+
+<h3>3. أين نكتب JavaScript؟</h3>
+<p>يمكن كتابة JavaScript داخل وسم script في ملف HTML:</p>
+
+<div class="code">&lt;script&gt;
+  alert("Hello World");
+&lt;/script&gt;</div>
+
+<p>ويمكن أيضاً وضع الكود في ملف خارجي مثل app.js وربطه بصفحة HTML:</p>
+
+<div class="code">&lt;script src="app.js"&gt;&lt;/script&gt;</div>
+
+<h3>4. أول برنامج لك</h3>
+<p>اكتب الكود التالي داخل وسم script:</p>
+
+<div class="code">console.log("Hello World");</div>
+
+<p>
+الأمر console.log يُستخدم لعرض قيمة أو رسالة في Console الخاص بالمتصفح.
+</p>
+
+<h3>5. عرض رسالة للمستخدم</h3>
+
+<div class="code">alert("Welcome to JavaScript");</div>
+
+<p>
+الأمر alert يعرض نافذة تنبيه تحتوي على الرسالة المكتوبة.
+</p>
+
+<h3>6. التعليقات Comments</h3>
+<p>التعليقات نصوص يكتبها المبرمج لتوضيح الكود، ولا ينفذها البرنامج.</p>
+
+<div class="code">// This is a single-line comment
+
+/*
+This is a
+multi-line comment
+*/</div>
+
+<div class="note">
+<b>قاعدة مهمة:</b>
+JavaScript لغة برمجة وليست مجرد لغة تنسيق.
+يمكن استخدامها في المتصفح، وكذلك في بيئات تشغيل مثل Node.js.
+</div>
+</section>
+
+<section class="card">
+<h2>تجربة عملية بسيطة</h2>
+<p>انسخ الكود التالي في ملف HTML جديد وجرب تشغيله في المتصفح:</p>
+
+<div class="code">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;My First JavaScript&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;h1&gt;My First Program&lt;/h1&gt;
+
+  &lt;script&gt;
+    alert("Hello Abdelwahab!");
+    console.log("I am learning JavaScript");
+  &lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</div>
+</section>
+
+<section class="card">
+<h2>ملخص الدرس الأول</h2>
+<ol>
+<li>JavaScript تضيف التفاعل إلى صفحات الويب.</li>
+<li>يمكن كتابتها داخل script أو في ملف خارجي.</li>
+<li>console.log تعرض البيانات في Console.</li>
+<li>alert تعرض نافذة تنبيه.</li>
+<li>التعليقات تساعد في شرح الكود.</li>
+</ol>
+</section>
+
+<section class="card">
+<h2>تدريبات الدرس الأول</h2>
+<div class="exercise">
+<h3>التدريب الأول</h3>
+<p>اكتب برنامجاً يعرض Hello World داخل Console.</p>
+</div>
+<div class="exercise">
+<h3>التدريب الثاني</h3>
+<p>اكتب برنامجاً يعرض رسالة ترحيب باستخدام alert.</p>
+</div>
+<div class="exercise">
+<h3>التدريب الثالث</h3>
+<p>ما الفرق بين HTML و CSS و JavaScript؟</p>
+</div>
+<div class="exercise">
+<h3>التدريب الرابع</h3>
+<p>اكتب تعليقاً من سطر واحد وتعليقاً متعدد الأسطر.</p>
+</div>
+</section>
+
+<section class="card">
+<h2>خريطة الدروس القادمة</h2>
+<ol>
+<li>مقدمة إلى JavaScript.</li>
+<li>Variables و let و const و var.</li>
+<li>Data Types.</li>
+<li>Operators.</li>
+<li>Conditions.</li>
+<li>Loops.</li>
+<li>Functions.</li>
+<li>Arrays.</li>
+<li>Objects.</li>
+<li>DOM Manipulation.</li>
+<li>Events.</li>
+<li>ES6 Features.</li>
+<li>Asynchronous JavaScript.</li>
+<li>Fetch API.</li>
+<li>مشروعات تطبيقية شاملة.</li>
+</ol>
+</section>
+
+</main>
+
+<footer>
+ABDELWAHAB SAYED | Programming Academy
+<br>
+جميع الحقوق محفوظة © 2026
+</footer>
+
+</body>
+</html>
