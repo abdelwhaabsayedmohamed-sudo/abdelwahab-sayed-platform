@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHP Academy | ABDELWAHAB SAYED</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Tahoma,Arial,sans-serif;background:#071426;color:#e8f1ff;line-height:1.9}
+header{background:#0c203b;border-bottom:1px solid #1c4165;padding:22px 7%}
+header a{color:#55d6ff;text-decoration:none}
+.hero{padding:55px 7%;background:linear-gradient(135deg,#102d50,#071426)}
+.hero h1{color:#b8a6ff;font-size:36px;margin-bottom:12px}
+.hero p{color:#c5d5e8;max-width:750px}
+.container{width:86%;max-width:1050px;margin:35px auto}
+.card{background:#10233d;border:1px solid #1c4165;border-radius:15px;padding:25px;margin-bottom:24px}
+h2{color:#b8a6ff;margin-bottom:15px}
+h3{color:#d1c5ff;margin:18px 0 8px}
+p,li{color:#d0dced}
+ul,ol{padding-right:25px}
+.code{direction:ltr;text-align:left;white-space:pre-wrap;overflow-x:auto;background:#050e1b;color:#a9edff;border:1px solid #234665;border-radius:10px;padding:18px;margin:14px 0;font-family:Consolas,monospace;font-size:14px}
+.note{background:#102f43;border-right:4px solid #b8a6ff;padding:14px;border-radius:8px;margin-top:15px}
+.lesson-tag{display:inline-block;background:#352d57;color:#d1c5ff;padding:4px 12px;border-radius:20px;margin-bottom:12px}
+.exercise{background:#142c46;border:1px dashed #b8a6ff;border-radius:10px;padding:18px;margin-top:15px}
+footer{text-align:center;padding:25px;color:#91a9c4;border-top:1px solid #1c4165}
+@media(max-width:600px){.hero h1{font-size:29px}.container{width:92%}.card{padding:18px}}
+</style>
+</head>
+<body>
+
+<header>
+<a href="../index.html">← العودة إلى أكاديمية البرمجة</a>
+</header>
+
+<section class="hero">
+<h1>PHP Academy 🐘</h1>
+<p>تعلم PHP من الصفر، وابدأ تطوير مواقع الويب الديناميكية والتعامل مع قواعد البيانات والخوادم.</p>
+</section>
+
+<main class="container">
+
+<section class="card">
+<h2>مرحباً بك في مسار PHP</h2>
+<p>
+PHP لغة برمجة تُستخدم غالباً في تطوير الويب من جهة الخادم
+(Server-Side Programming).
+تساعد على معالجة البيانات وإنشاء الصفحات الديناميكية والتعامل مع قواعد البيانات.
+</p>
+<h3>ماذا ستتعلم؟</h3>
+<ul>
+<li>مقدمة إلى PHP وإعداد بيئة العمل.</li>
+<li>Syntax و Variables.</li>
+<li>Data Types و Operators.</li>
+<li>Conditions و Loops.</li>
+<li>Functions.</li>
+<li>Arrays و Strings.</li>
+<li>Forms و التعامل مع بيانات المستخدم.</li>
+<li>Sessions و Cookies.</li>
+<li>التعامل مع قواعد البيانات باستخدام PDO.</li>
+<li>أساسيات الأمان في تطبيقات الويب.</li>
+<li>مشروعات عملية.</li>
+</ul>
+</section>
+
+<section class="card">
+<span class="lesson-tag">الدرس الأول</span>
+<h2>مقدمة إلى PHP</h2>
+
+<h3>1. ما هي PHP؟</h3>
+<p>
+PHP اختصار شائع لعبارة PHP: Hypertext Preprocessor.
+تعمل غالباً على الخادم، ويمكن استخدامها لإنشاء صفحات ويب تتغير حسب البيانات وطلبات المستخدم.
+</p>
+
+<h3>2. كيف تعمل PHP؟</h3>
+<p>
+يرسل المتصفح طلباً إلى الخادم، ثم ينفذ الخادم كود PHP،
+ويرسل النتيجة إلى المتصفح، وغالباً تكون HTML.
+المتصفح لا ينفذ كود PHP مباشرة.
+</p>
+
+<h3>3. أول برنامج في PHP</h3>
+<p>يُكتب كود PHP بين الوسمين التاليين:</p>
+
+<div class="code">&lt;?php
+echo "Hello World";
+?&gt;</div>
+
+<p>الأمر echo يُستخدم لإخراج النصوص والبيانات.</p>
+
+<h3>4. كتابة PHP داخل HTML</h3>
+<div class="code">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;My First PHP Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;h1&gt;Welcome&lt;/h1&gt;
+
+    &lt;?php
+        echo "I am learning PHP";
+    ?&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</div>
+
+<h3>5. المتغيرات Variables</h3>
+<p>
+المتغير مكان نستخدمه لتخزين قيمة يمكن الاستفادة منها داخل البرنامج.
+في PHP يبدأ اسم المتغير بعلامة الدولار $.
+</p>
+
+<div class="code">&lt;?php
+$name = "Abdelwahab";
+$age = 20;
+
+echo $name;
+echo $age;
+?&gt;</div>
+
+<p>في المثال السابق:</p>
+<ul>
+<li>$name متغير يخزن نصاً.</li>
+<li>$age متغير يخزن عدداً صحيحاً.</li>
+<li>علامة = تُستخدم لإسناد القيمة للمتغير.</li>
+</ul>
+
+<h3>6. التعليقات Comments</h3>
+<div class="code">&lt;?php
+// Single-line comment
+
+# Another single-line comment
+
+/*
+Multi-line
+comment
+*/
+?&gt;</div>
+
+<div class="note">
+<b>قاعدة مهمة:</b>
+يجب تشغيل ملفات PHP باستخدام خادم يدعم PHP، مثل PHP Development Server أو XAMPP.
+فتح ملف PHP مباشرة من مدير الملفات لا يكفي لتنفيذ الكود.
+</div>
+</section>
+
+<section class="card">
+<h2>تجربة عملية</h2>
+<p>أنشئ ملفاً باسم index.php واكتب فيه:</p>
+
+<div class="code">&lt;?php
+$name = "Abdelwahab";
+$course = "PHP";
+
+echo "My Name: " . $name;
+echo "&lt;br&gt;";
+echo "My Course: " . $course;
+echo "&lt;br&gt;";
+echo 100 + 200;
+?&gt;</div>
+
+<p>الناتج المتوقع في المتصفح:</p>
+<div class="code">My Name: Abdelwahab
+My Course: PHP
+300</div>
+
+<p>علامة النقطة . تُستخدم لربط النصوص والقيم النصية في PHP.</p>
+</section>
+
+<section class="card">
+<h2>ملخص الدرس الأول</h2>
+<ol>
+<li>PHP لغة برمجة تعمل غالباً على الخادم.</li>
+<li>نكتب الكود داخل &lt;?php و ?&gt;.</li>
+<li>echo تستخدم لإخراج البيانات.</li>
+<li>المتغيرات تبدأ بعلامة $.</li>
+<li>نستخدم النقطة . لربط النصوص.</li>
+<li>تحتاج PHP إلى بيئة تشغيل تدعمها.</li>
+</ol>
+</section>
+
+<section class="card">
+<h2>تدريبات الدرس الأول</h2>
+<div class="exercise">
+<h3>التدريب الأول</h3>
+<p>اكتب برنامج PHP يطبع Hello World.</p>
+</div>
+<div class="exercise">
+<h3>التدريب الثاني</h3>
+<p>أنشئ متغيراً باسمك ومتغيراً آخر بعمرك، ثم اطبعهما.</p>
+</div>
+<div class="exercise">
+<h3>التدريب الثالث</h3>
+<p>اكتب برنامجاً يجمع 150 و 250 ويطبع الناتج.</p>
+</div>
+<div class="exercise">
+<h3>التدريب الرابع</h3>
+<p>ما الفرق بين PHP و JavaScript من حيث مكان تنفيذ الكود في الاستخدام المعتاد؟</p>
+</div>
+</section>
+
+<section class="card">
+<h2>خريطة الدروس القادمة</h2>
+<ol>
+<li>مقدمة إلى PHP.</li>
+<li>Variables و Data Types.</li>
+<li>Operators.</li>
+<li>Conditions.</li>
+<li>Loops.</li>
+<li>Functions.</li>
+<li>Arrays.</li>
+<li>Strings.</li>
+<li>Forms و Superglobals.</li>
+<li>Sessions و Cookies.</li>
+<li>Files.</li>
+<li>MySQL و PDO.</li>
+<li>Security Basics.</li>
+<li>مشروعات تطبيقية.</li>
+</ol>
+</section>
+
+</main>
+
+<footer>
+ABDELWAHAB SAYED | Programming Academy
+<br>
+جميع الحقوق محفوظة © 2026
+</footer>
+
+</body>
+</html>
