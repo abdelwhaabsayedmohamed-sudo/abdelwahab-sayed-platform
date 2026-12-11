@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071629">
+<title>Exams Center | ABDELWAHAB SAYED</title>
+<style>
+:root {
+  --bg:#071629;
+  --panel:#10243d;
+  --panel2:#142d49;
+  --blue:#1688e8;
+  --cyan:#19d5dc;
+  --text:#f4f8ff;
+  --muted:#a8bad0;
+  --border:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Tahoma,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+}
+a{text-decoration:none;color:inherit}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 7%;
+  border-bottom:1px solid var(--border);
+  background:#091b30;
+}
+.logo{font-weight:900;font-size:19px;color:var(--cyan)}
+.back{
+  padding:10px 17px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  color:var(--muted);
+}
+main{width:min(1120px,90%);margin:35px auto 70px}
+.hero{
+  padding:42px 30px;
+  border-radius:22px;
+  background:linear-gradient(120deg,#123e70,#0d6975);
+  position:relative;
+  overflow:hidden;
+}
+.hero small{color:#aeefff;font-weight:bold;letter-spacing:2px}
+.hero h1{font-size:clamp(27px,5vw,43px);margin:15px 0}
+.hero p{color:#d9eaff;line-height:1.9;max-width:650px}
+.hero .tag{
+  display:inline-block;
+  padding:9px 15px;
+  background:#ffffff19;
+  border:1px solid #ffffff30;
+  border-radius:30px;
+  font-size:13px;
+}
+.section-title{margin:38px 0 18px;font-size:23px}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:18px;
+}
+.card{
+  display:block;
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:23px;
+  border-radius:18px;
+  transition:.2s;
+}
+.card:hover{
+  transform:translateY(-5px);
+  border-color:var(--cyan);
+  background:var(--panel2);
+}
+.icon{font-size:36px;margin-bottom:14px}
+.card h3{font-size:20px;margin:0 0 10px}
+.card p{font-size:14px;color:var(--muted);line-height:1.8;min-height:50px}
+.card .open{color:var(--cyan);font-weight:bold;font-size:14px}
+.levels{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:12px;
+}
+.level{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:17px;
+}
+.level strong{display:block;margin-bottom:7px}
+.level span{font-size:13px;color:var(--muted)}
+.green{color:#42db9b}
+.blue{color:#54b7ff}
+.orange{color:#ffbd59}
+.red{color:#ff7777}
+.notice{
+  margin-top:35px;
+  padding:20px;
+  border-radius:15px;
+  border:1px solid var(--border);
+  background:#0c2036;
+  color:var(--muted);
+  line-height:1.9;
+}
+footer{
+  text-align:center;
+  padding:25px;
+  color:#8298b2;
+  border-top:1px solid var(--border);
+  font-size:13px;
+}
+@media(max-width:600px){
+  header{padding:16px 5%}
+  main{width:92%;margin-top:22px}
+  .hero{padding:30px 20px}
+  .section-title{font-size:20px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">ABDELWAHAB SAYED</div>
+  <a class="back" href="../index.html">العودة للمنصة ↩</a>
+</header>
+
+<main>
+  <section class="hero">
+    <small>EXAMS CENTER</small>
+    <h1>مركز الاختبارات والامتحانات 📝</h1>
+    <p>
+      اختبر معلوماتك، وقيّم مستواك، وطوّر مهاراتك.
+      اختبارات أكاديمية وبرمجية متدرجة من الأساسيات
+      حتى التحديات الاحترافية.
+    </p>
+    <span class="tag">تعلم • اختبر • تطور • تفوق</span>
+  </section>
+
+  <h2 class="section-title">اختر مجال الاختبارات</h2>
+
+  <section class="cards">
+    <a class="card" href="college/index.html">
+      <div class="icon">🎓</div>
+      <h3>اختبارات الكلية</h3>
+      <p>اختبر فهمك في الرياضيات والفيزياء والإلكترونيات وعلوم الحاسب.</p>
+      <span class="open">دخول اختبارات الكلية ←</span>
+    </a>
+
+    <a class="card" href="programming/index.html">
+      <div class="icon">💻</div>
+      <h3>اختبارات البرمجة</h3>
+      <p>اختبر مهاراتك في لغات البرمجة والخوارزميات وحل المشكلات.</p>
+      <span class="open">دخول اختبارات البرمجة ←</span>
+    </a>
+
+    <a class="card" href="challenge/index.html">
+      <div class="icon">🏆</div>
+      <h3>التحديات الاحترافية</h3>
+      <p>تحديات متقدمة وأسئلة مركبة لاختبار أقصى قدراتك.</p>
+      <span class="open">اكتشف التحديات ←</span>
+    </a>
+  </section>
+
+  <h2 class="section-title">مستويات الاختبارات</h2>
+
+  <section class="levels">
+    <div class="level">
+      <strong class="green">01 — تأسيسي</strong>
+      <span>Beginner · فهم الأساسيات</span>
+    </div>
+    <div class="level">
+      <strong class="blue">02 — متوسط</strong>
+      <span>Intermediate · التطبيق والتحليل</span>
+    </div>
+    <div class="level">
+      <strong class="orange">03 — متقدم</strong>
+      <span>Advanced · مسائل مركبة</span>
+    </div>
+    <div class="level">
+      <strong class="red">04 — احترافي</strong>
+      <span>Expert · تحديات صعبة جدًا</span>
+    </div>
+  </section>
+
+  <section class="notice">
+    <strong>🎯 هدفنا:</strong>
+    بناء مستوى علمي وبرمجي قوي من خلال اختبارات
+    حقيقية، وتصحيح دقيق، وشرح مفصل للأخطاء،
+    ومتابعة تطور المستوى خطوة بخطوة.
+    <br>
+    <strong>تنبيه:</strong> الاختبارات والمستويات ستُضاف
+    تدريجيًا بعد تجهيز الأسئلة ومراجعتها علميًا.
+  </section>
+</main>
+
+<footer>
+  © 2026 ABDELWAHAB SAYED — EXAMS CENTER
+  <br>منصة البشمهندس عبدالوهاب سيد التعليمية
+</footer>
+
+</body>
+</html>
