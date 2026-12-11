@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Academy | ABDELWAHAB SAYED</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Tahoma,Arial,sans-serif;background:#071426;color:#e8f1ff;line-height:1.9}
+header{background:#0c203b;border-bottom:1px solid #1c4165;padding:22px 7%}
+header a{color:#55d6ff;text-decoration:none}
+.hero{padding:55px 7%;background:linear-gradient(135deg,#102d50,#071426)}
+.hero h1{color:#70dfb0;font-size:36px;margin-bottom:12px}
+.hero p{color:#c5d5e8;max-width:750px}
+.container{width:86%;max-width:1050px;margin:35px auto}
+.card{background:#10233d;border:1px solid #1c4165;border-radius:15px;padding:25px;margin-bottom:24px}
+h2{color:#70dfb0;margin-bottom:15px}
+h3{color:#a0efca;margin:18px 0 8px}
+p,li{color:#d0dced}
+ul,ol{padding-right:25px}
+.code{direction:ltr;text-align:left;white-space:pre-wrap;overflow-x:auto;background:#050e1b;color:#a9edff;border:1px solid #234665;border-radius:10px;padding:18px;margin:14px 0;font-family:Consolas,monospace;font-size:14px}
+.note{background:#102f43;border-right:4px solid #70dfb0;padding:14px;border-radius:8px;margin-top:15px}
+.lesson-tag{display:inline-block;background:#1d493b;color:#a0efca;padding:4px 12px;border-radius:20px;margin-bottom:12px}
+.exercise{background:#142c46;border:1px dashed #70dfb0;border-radius:10px;padding:18px;margin-top:15px}
+footer{text-align:center;padding:25px;color:#91a9c4;border-top:1px solid #1c4165}
+@media(max-width:600px){.hero h1{font-size:29px}.container{width:92%}.card{padding:18px}}
+</style>
+</head>
+<body>
+
+<header>
+<a href="../index.html">← العودة إلى أكاديمية البرمجة</a>
+</header>
+
+<section class="hero">
+<h1>SQL Academy 🗄️</h1>
+<p>تعلم SQL من الصفر، وأنشئ قواعد البيانات ونظم المعلومات واسترجع البيانات وحللها باحتراف.</p>
+</section>
+
+<main class="container">
+
+<section class="card">
+<h2>مرحباً بك في مسار SQL</h2>
+<p>
+SQL اختصار لـ Structured Query Language، وهي لغة تُستخدم
+للتعامل مع قواعد البيانات العلائقية (Relational Databases).
+تساعدنا على إنشاء الجداول وإضافة البيانات وتعديلها واسترجاعها.
+</p>
+<h3>ماذا ستتعلم؟</h3>
+<ul>
+<li>مقدمة إلى Databases و SQL.</li>
+<li>إنشاء قواعد البيانات والجداول.</li>
+<li>INSERT و SELECT و UPDATE و DELETE.</li>
+<li>WHERE و ORDER BY و DISTINCT.</li>
+<li>Aggregate Functions.</li>
+<li>GROUP BY و HAVING.</li>
+<li>JOIN بأنواعه.</li>
+<li>Primary Key و Foreign Key.</li>
+<li>Subqueries.</li>
+<li>Indexes و Views.</li>
+<li>تصميم قواعد البيانات و Normalization.</li>
+<li>مشروعات عملية.</li>
+</ul>
+</section>
+
+<section class="card">
+<span class="lesson-tag">الدرس الأول</span>
+<h2>مقدمة إلى قواعد البيانات و SQL</h2>
+
+<h3>1. ما هي قاعدة البيانات؟</h3>
+<p>
+قاعدة البيانات Database هي مكان منظم لتخزين البيانات وإدارتها.
+مثلاً يمكن لجامعة تخزين بيانات الطلاب والمواد والدرجات داخل قاعدة بيانات.
+</p>
+
+<h3>2. ما هي SQL؟</h3>
+<p>
+SQL لغة نستخدمها لإرسال أوامر إلى قاعدة البيانات.
+يمكننا من خلالها استرجاع بيانات معينة أو إضافة سجلات جديدة أو تعديلها.
+</p>
+
+<h3>3. ما هو الجدول Table؟</h3>
+<p>
+الجدول يتكون من صفوف وأعمدة.
+كل Row يمثل سجلاً، وكل Column يمثل نوعاً من البيانات.
+</p>
+
+<p>مثال لجدول الطلاب:</p>
+<div class="code">Students
++----+------------+-------+
+| id | name       | age   |
++----+------------+-------+
+| 1  | Ahmed      | 20    |
+| 2  | Mohamed    | 21    |
+| 3  | Ali        | 19    |
++----+------------+-------+</div>
+
+<h3>4. أول أمر SQL: SELECT</h3>
+<p>
+نستخدم SELECT لاسترجاع البيانات من جدول.
+</p>
+
+<div class="code">SELECT * FROM Students;</div>
+
+<p>
+النجمة * تعني اختيار جميع الأعمدة.
+أما FROM فتحدد الجدول الذي نريد قراءة البيانات منه.
+</p>
+
+<h3>5. اختيار أعمدة محددة</h3>
+<p>إذا أردنا عرض أسماء الطلاب فقط:</p>
+
+<div class="code">SELECT name FROM Students;</div>
+
+<p>وإذا أردنا عرض الاسم والعمر:</p>
+
+<div class="code">SELECT name, age
+FROM Students;</div>
+
+<h3>6. استخدام WHERE</h3>
+<p>
+نستخدم WHERE لتحديد شرط واختيار السجلات التي تحقق هذا الشرط.
+</p>
+
+<div class="code">SELECT *
+FROM Students
+WHERE age = 20;</div>
+
+<p>هذا الاستعلام يعرض الطلاب الذين أعمارهم تساوي 20.</p>
+
+<div class="note">
+<b>قاعدة مهمة:</b>
+SELECT للاستعلام عن البيانات ولا يغيرها.
+أما UPDATE و DELETE فيمكنهما تعديل البيانات أو حذفها،
+لذلك يجب استخدام WHERE بحذر عند التعامل معهما.
+</div>
+</section>
+
+<section class="card">
+<h2>تجربة عملية</h2>
+<p>تخيل أن لدينا جدولاً اسمه Employees:</p>
+
+<div class="code">Employees
++----+----------+----------+
+| id | name     | salary   |
++----+----------+----------+
+| 1  | Ahmed    | 5000     |
+| 2  | Sara     | 7000     |
+| 3  | Omar     | 6000     |
++----+----------+----------+</div>
+
+<p>لعرض جميع الموظفين:</p>
+<div class="code">SELECT * FROM Employees;</div>
+
+<p>لعرض أسماء الموظفين فقط:</p>
+<div class="code">SELECT name FROM Employees;</div>
+
+<p>لعرض الموظفين الذين رواتبهم أكبر من 5500:</p>
+<div class="code">SELECT *
+FROM Employees
+WHERE salary &gt; 5500;</div>
+</section>
+
+<section class="card">
+<h2>ملخص الدرس الأول</h2>
+<ol>
+<li>Database مكان منظم لتخزين البيانات.</li>
+<li>SQL لغة التعامل مع قواعد البيانات العلائقية.</li>
+<li>Table يتكون من Rows و Columns.</li>
+<li>SELECT لاسترجاع البيانات.</li>
+<li>FROM لتحديد الجدول.</li>
+<li>WHERE لتحديد شرط.</li>
+<li>النجمة * تعني جميع الأعمدة.</li>
+</ol>
+</section>
+
+<section class="card">
+<h2>تدريبات الدرس الأول</h2>
+<div class="exercise">
+<h3>التدريب الأول</h3>
+<p>اكتب استعلاماً يعرض جميع بيانات جدول Students.</p>
+</div>
+<div class="exercise">
+<h3>التدريب الثاني</h3>
+<p>اكتب استعلاماً يعرض عمود name فقط من جدول Students.</p>
+</div>
+<div class="exercise">
+<h3>التدريب الثالث</h3>
+<p>اكتب استعلاماً يعرض الموظفين الذين رواتبهم تساوي 7000.</p>
+</div>
+<div class="exercise">
+<h3>التدريب الرابع</h3>
+<p>ما الفرق بين Row و Column؟</p>
+</div>
+</section>
+
+<section class="card">
+<h2>خريطة الدروس القادمة</h2>
+<ol>
+<li>مقدمة إلى قواعد البيانات و SQL.</li>
+<li>CREATE DATABASE و CREATE TABLE.</li>
+<li>Data Types و Constraints.</li>
+<li>INSERT INTO.</li>
+<li>SELECT و DISTINCT.</li>
+<li>WHERE و Operators.</li>
+<li>ORDER BY و LIMIT.</li>
+<li>UPDATE و DELETE.</li>
+<li>Aggregate Functions.</li>
+<li>GROUP BY و HAVING.</li>
+<li>JOIN بأنواعه.</li>
+<li>Primary Key و Foreign Key.</li>
+<li>Subqueries.</li>
+<li>Indexes و Views.</li>
+<li>Normalization.</li>
+<li>مشروعات قواعد بيانات عملية.</li>
+</ol>
+</section>
+
+</main>
+
+<footer>
+ABDELWAHAB SAYED | Programming Academy
+<br>
+جميع الحقوق محفوظة © 2026
+</footer>
+
+</body>
+</html>
