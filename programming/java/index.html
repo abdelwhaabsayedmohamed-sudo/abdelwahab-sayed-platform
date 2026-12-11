@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Java Academy | ABDELWAHAB SAYED</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Tahoma,Arial,sans-serif;background:#071426;color:#e8f1ff;line-height:1.9}
+header{background:#0c203b;border-bottom:1px solid #1c4165;padding:22px 7%}
+header a{color:#55d6ff;text-decoration:none}
+.hero{padding:55px 7%;background:linear-gradient(135deg,#102d50,#071426)}
+.hero h1{color:#ff9b72;font-size:36px;margin-bottom:12px}
+.hero p{color:#c5d5e8;max-width:750px}
+.container{width:86%;max-width:1050px;margin:35px auto}
+.card{background:#10233d;border:1px solid #1c4165;border-radius:15px;padding:25px;margin-bottom:24px}
+h2{color:#ff9b72;margin-bottom:15px}
+h3{color:#ffc1a5;margin:18px 0 8px}
+p,li{color:#d0dced}
+ul,ol{padding-right:25px}
+.code{direction:ltr;text-align:left;white-space:pre-wrap;overflow-x:auto;background:#050e1b;color:#a9edff;border:1px solid #234665;border-radius:10px;padding:18px;margin:14px 0;font-family:Consolas,monospace;font-size:14px}
+.note{background:#102f43;border-right:4px solid #ff9b72;padding:14px;border-radius:8px;margin-top:15px}
+.lesson-tag{display:inline-block;background:#503021;color:#ffc1a5;padding:4px 12px;border-radius:20px;margin-bottom:12px}
+.exercise{background:#142c46;border:1px dashed #ff9b72;border-radius:10px;padding:18px;margin-top:15px}
+footer{text-align:center;padding:25px;color:#91a9c4;border-top:1px solid #1c4165}
+@media(max-width:600px){.hero h1{font-size:29px}.container{width:92%}.card{padding:18px}}
+</style>
+</head>
+<body>
+
+<header>
+<a href="../index.html">← العودة إلى أكاديمية البرمجة</a>
+</header>
+
+<section class="hero">
+<h1>Java Academy ☕</h1>
+<p>تعلم Java من الصفر، وافهم البرمجة الكائنية وأنشئ تطبيقات قوية ومنظمة.</p>
+</section>
+
+<main class="container">
+
+<section class="card">
+<h2>مرحباً بك في مسار Java</h2>
+<p>
+Java لغة برمجة قوية ومتعددة الاستخدامات، تعتمد على مفهوم
+Object-Oriented Programming، وتُستخدم في تطبيقات المؤسسات
+والخوادم وتطبيقات Android وغيرها.
+</p>
+<h3>ماذا ستتعلم؟</h3>
+<ul>
+<li>مقدمة إلى Java وإعداد بيئة العمل.</li>
+<li>Variables و Data Types.</li>
+<li>Input و Output.</li>
+<li>Operators و Conditions.</li>
+<li>Loops.</li>
+<li>Methods.</li>
+<li>Arrays و Strings.</li>
+<li>Classes و Objects.</li>
+<li>Inheritance و Polymorphism.</li>
+<li>Interfaces و Exceptions.</li>
+<li>Collections و Generics.</li>
+<li>مشروعات تطبيقية.</li>
+</ul>
+</section>
+
+<section class="card">
+<span class="lesson-tag">الدرس الأول</span>
+<h2>مقدمة إلى Java</h2>
+
+<h3>1. ما هي Java؟</h3>
+<p>
+Java لغة برمجة تُستخدم لإنشاء أنواع متعددة من البرامج.
+من مميزاتها أنها تعمل عبر Java Virtual Machine (JVM)،
+مما يساعد على تشغيل البرامج على أنظمة مختلفة عند توافر البيئة المناسبة.
+</p>
+
+<h3>2. أول برنامج في Java</h3>
+<p>هذا مثال لطباعة رسالة على الشاشة:</p>
+
+<div class="code">public class Main {
+    public static void main(String[] args) {
+        System.out.println("Hello World");
+    }
+}</div>
+
+<h3>3. شرح أجزاء البرنامج</h3>
+<ul>
+<li><b>public class Main:</b> تعريف Class اسمه Main.</li>
+<li><b>public static void main:</b> نقطة البداية التقليدية لتشغيل البرنامج.</li>
+<li><b>String[] args:</b> تستقبل معاملات سطر الأوامر.</li>
+<li><b>System.out.println:</b> تطبع النص ثم تنتقل إلى سطر جديد.</li>
+<li><b>الأقواس:</b> تحدد بداية ونهاية الكتل البرمجية.</li>
+</ul>
+
+<h3>4. طباعة أكثر من رسالة</h3>
+<div class="code">public class Main {
+    public static void main(String[] args) {
+        System.out.println("Welcome");
+        System.out.println("I am learning Java");
+        System.out.println("Programming Academy");
+    }
+}</div>
+
+<h3>5. الفرق بين print و println</h3>
+<p>
+print تطبع دون الانتقال تلقائياً إلى سطر جديد،
+أما println فتطبع ثم تنتقل إلى السطر التالي.
+</p>
+
+<div class="code">System.out.print("Hello ");
+System.out.print("World");
+
+System.out.println("Hello");
+System.out.println("World");</div>
+
+<h3>6. التعليقات Comments</h3>
+<div class="code">// Single-line comment
+
+/*
+Multi-line
+comment
+*/</div>
+
+<div class="note">
+<b>قاعدة مهمة:</b>
+Java لغة حساسة لحالة الأحرف (Case-Sensitive).
+لذلك Main تختلف عن main، وString تختلف عن string.
+كما أن كل تعليمة برمجية عادية تنتهي غالباً بعلامة ;.
+</div>
+</section>
+
+<section class="card">
+<h2>تجربة عملية</h2>
+<p>جرّب كتابة البرنامج التالي:</p>
+<div class="code">public class Main {
+    public static void main(String[] args) {
+        System.out.println("My Name: Abdelwahab");
+        System.out.println("Java Academy");
+        System.out.println(100 + 200);
+    }
+}</div>
+<p>الناتج المتوقع:</p>
+<div class="code">My Name: Abdelwahab
+Java Academy
+300</div>
+</section>
+
+<section class="card">
+<h2>ملخص الدرس الأول</h2>
+<ol>
+<li>Java لغة برمجة متعددة الاستخدامات.</li>
+<li>نستخدم Class لتنظيم البرنامج.</li>
+<li>main هي نقطة البداية التقليدية.</li>
+<li>System.out.println لطباعة البيانات.</li>
+<li>Java حساسة لحالة الأحرف.</li>
+<li>تنتهي معظم التعليمات بعلامة ;.</li>
+</ol>
+</section>
+
+<section class="card">
+<h2>تدريبات الدرس الأول</h2>
+<div class="exercise">
+<h3>التدريب الأول</h3>
+<p>اكتب برنامجاً يطبع اسمك باستخدام System.out.println.</p>
+</div>
+<div class="exercise">
+<h3>التدريب الثاني</h3>
+<p>اكتب برنامجاً يطبع ثلاث رسائل في ثلاثة أسطر.</p>
+</div>
+<div class="exercise">
+<h3>التدريب الثالث</h3>
+<p>اكتب برنامجاً يطبع ناتج 450 + 550.</p>
+</div>
+<div class="exercise">
+<h3>التدريب الرابع</h3>
+<p>ما الفرق بين print و println؟</p>
+</div>
+</section>
+
+<section class="card">
+<h2>خريطة الدروس القادمة</h2>
+<ol>
+<li>مقدمة إلى Java.</li>
+<li>Variables و Data Types.</li>
+<li>Input و Output.</li>
+<li>Operators.</li>
+<li>Conditions.</li>
+<li>Loops.</li>
+<li>Methods.</li>
+<li>Arrays و Strings.</li>
+<li>Classes و Objects.</li>
+<li>Constructors.</li>
+<li>Inheritance.</li>
+<li>Polymorphism.</li>
+<li>Interfaces و Abstract Classes.</li>
+<li>Exceptions.</li>
+<li>Collections و Generics.</li>
+<li>مشروعات تطبيقية.</li>
+</ol>
+</section>
+
+</main>
+
+<footer>
+ABDELWAHAB SAYED | Programming Academy
+<br>
+جميع الحقوق محفوظة © 2026
+</footer>
+
+</body>
+</html>
