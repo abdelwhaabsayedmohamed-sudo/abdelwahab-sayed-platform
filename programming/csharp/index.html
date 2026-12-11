@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C# Academy | ABDELWAHAB SAYED</title>
+<style>
+:root{--bg:#071426;--panel:#10243d;--text:#edf5ff;--muted:#a9bdd3;--accent:#9b4fbd;--border:#29425f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Tahoma,sans-serif;line-height:1.9}
+header{padding:28px 6%;background:linear-gradient(135deg,#292044,#071426);border-bottom:1px solid var(--border)}
+header a{color:#d5a6ed;text-decoration:none}
+header h1{margin:12px 0 4px;font-size:30px}
+header p{color:var(--muted);margin:0}
+main{width:min(1050px,92%);margin:28px auto}
+section{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:20px}
+h2{color:#d5a6ed;margin-top:0}
+h3{color:#e5c9f5}
+ul,ol{padding-right:22px}
+li{margin:7px 0}
+code{direction:ltr;unicode-bidi:embed;color:#dcb4f2}
+pre{direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;background:#06101e;padding:17px;border-radius:12px;border:1px solid var(--border);color:#f0e4f8;overflow-x:auto}
+.note{border-right:4px solid var(--accent);padding:12px 15px;background:#0a1a2d;border-radius:8px}
+.btn{display:inline-block;background:var(--accent);color:white;text-decoration:none;padding:9px 16px;border-radius:9px;margin-top:12px}
+footer{text-align:center;padding:25px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+<a href="../index.html">← العودة إلى أكاديمية البرمجة</a>
+<h1>C# Academy</h1>
+<p>تعلم لغة C# من الصفر حتى بناء تطبيقات احترافية</p>
+</header>
+
+<main>
+<section>
+<h2>مرحباً بك في مسار C#</h2>
+<p>C# هي لغة برمجة قوية طورتها Microsoft، وتُستخدم في تطوير تطبيقات Windows وتطبيقات الويب والألعاب باستخدام Unity، بالإضافة إلى تطبيقات وأنظمة كثيرة.</p>
+<p>سنبدأ من الأساسيات ونتدرج حتى البرمجة كائنية التوجه وبناء المشاريع.</p>
+</section>
+
+<section>
+<h2>ماذا ستتعلم؟</h2>
+<ul>
+<li>أساسيات C# وطريقة عملها.</li>
+<li>المتغيرات وأنواع البيانات.</li>
+<li>عمليات الحساب والمقارنة.</li>
+<li>الشروط واتخاذ القرارات.</li>
+<li>Loops والحلقات التكرارية.</li>
+<li>Arrays و Collections.</li>
+<li>Methods والدوال.</li>
+<li>Object-Oriented Programming.</li>
+<li>Classes و Objects و Inheritance.</li>
+<li>Exception Handling.</li>
+<li>File Handling.</li>
+<li>بناء مشروع تطبيقي متكامل.</li>
+</ul>
+</section>
+
+<section>
+<h2>الدرس الأول: مقدمة في C#</h2>
+
+<h3>1. ما هي C#؟</h3>
+<p>C# لغة برمجة متعددة الاستخدامات، تعمل غالباً ضمن بيئة .NET، وتتميز بتنظيم الكود ودعم البرمجة كائنية التوجه.</p>
+
+<h3>2. أول برنامج في C#</h3>
+<p>هذا مثال بسيط لطباعة رسالة على الشاشة:</p>
+<pre><code>using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine("Hello, Abdelwahab!");
+    }
+}</code></pre>
+
+<h3>3. فهم أجزاء البرنامج</h3>
+<ul>
+<li><code>using System;</code>: لاستعمال عناصر من مكتبة System.</li>
+<li><code>class Program</code>: تعريف Class باسم Program.</li>
+<li><code>static void Main()</code>: نقطة بداية تنفيذ البرنامج في هذا المثال.</li>
+<li><code>Console.WriteLine()</code>: طباعة نص مع الانتقال إلى سطر جديد.</li>
+</ul>
+
+<h3>4. المتغيرات وأنواع البيانات</h3>
+<pre><code>string studentName = "Abdelwahab";
+int age = 20;
+double grade = 95.5;
+bool isSuccessful = true;
+
+Console.WriteLine(studentName);
+Console.WriteLine(age);
+Console.WriteLine(grade);
+Console.WriteLine(isSuccessful);</code></pre>
+
+<p>كل متغير له اسم ونوع وقيمة.</p>
+<ul>
+<li><code>string</code>: لتخزين النصوص.</li>
+<li><code>int</code>: لتخزين الأعداد الصحيحة.</li>
+<li><code>double</code>: لتخزين الأعداد العشرية.</li>
+<li><code>bool</code>: لتخزين true أو false.</li>
+</ul>
+
+<h3>5. العمليات الحسابية</h3>
+<pre><code>int firstNumber = 20;
+int secondNumber = 5;
+
+Console.WriteLine(firstNumber + secondNumber);
+Console.WriteLine(firstNumber - secondNumber);
+Console.WriteLine(firstNumber * secondNumber);
+Console.WriteLine(firstNumber / secondNumber);</code></pre>
+
+<h3>6. استقبال البيانات من المستخدم</h3>
+<pre><code>Console.Write("Enter your name: ");
+
+string name = Console.ReadLine();
+
+Console.WriteLine("Welcome " + name);</code></pre>
+
+<div class="note">
+<strong>قاعدة مهمة:</strong>
+في C# تنتهي معظم أوامر البرمجة بعلامة الفاصلة المنقوطة ;، وتُستخدم الأقواس المعقوفة { } لتحديد أجزاء الكود والكتل البرمجية.
+</div>
+</section>
+
+<section>
+<h2>ملخص الدرس الأول</h2>
+<ul>
+<li>C# لغة طورتها Microsoft.</li>
+<li>تُستخدم مع منصة .NET في تطبيقات متنوعة.</li>
+<li>نستخدم Console.WriteLine للطباعة.</li>
+<li>نستخدم string و int و double و bool لأنواع البيانات.</li>
+<li>يمكن استقبال البيانات باستخدام Console.ReadLine.</li>
+<li>معظم الأوامر تنتهي بعلامة ;.</li>
+</ul>
+</section>
+
+<section>
+<h2>تدريبات الدرس الأول</h2>
+<ol>
+<li>اكتب برنامجاً يطبع اسمك على الشاشة.</li>
+<li>أنشئ متغيراً باسم age من نوع int.</li>
+<li>أنشئ متغيراً باسم price من نوع double.</li>
+<li>أنشئ متغيراً باسم isStudent من نوع bool.</li>
+<li>اكتب برنامجاً يجمع رقمين ويطبع الناتج.</li>
+<li>اكتب برنامجاً يستقبل اسم المستخدم ويرحب به.</li>
+</ol>
+</section>
+
+<section>
+<h2>خطة الدروس القادمة</h2>
+<ol>
+<li>Variables و Data Types.</li>
+<li>Operators والعمليات الحسابية.</li>
+<li>Conditions: if و switch.</li>
+<li>Loops: for و while و foreach.</li>
+<li>Arrays و Lists.</li>
+<li>Methods و Parameters.</li>
+<li>Classes و Objects.</li>
+<li>Inheritance و Polymorphism.</li>
+<li>Encapsulation و Abstraction.</li>
+<li>Exception Handling.</li>
+<li>File Handling.</li>
+<li>مشروع تطبيقي متكامل.</li>
+</ol>
+</section>
+
+<a class="btn" href="../index.html">العودة إلى الأكاديمية</a>
+</main>
+
+<footer>
+ABDELWAHAB SAYED © Programming Academy
+</footer>
+</body>
+</html>
