@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071629">
+<title>Programming Exams | ABDELWAHAB SAYED</title>
+<style>
+:root{
+  --bg:#071629;--panel:#10243d;--panel2:#142e4b;
+  --cyan:#19d5dc;--white:#f4f8ff;--muted:#a8bad0;
+  --border:rgba(255,255,255,.1);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--white);
+  font-family:Arial,Tahoma,sans-serif;
+}
+a{color:inherit;text-decoration:none}
+header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:19px 6%;background:#091b30;
+  border-bottom:1px solid var(--border);
+}
+.logo{font-size:18px;font-weight:900;color:var(--cyan)}
+.back{
+  border:1px solid var(--border);padding:10px 15px;
+  border-radius:10px;color:var(--muted);
+}
+main{width:min(1120px,92%);margin:30px auto 60px}
+.hero{
+  padding:36px 25px;border-radius:20px;
+  background:linear-gradient(120deg,#123e70,#075b60);
+}
+.hero small{color:#b5f5ff;font-weight:bold;letter-spacing:2px}
+.hero h1{font-size:clamp(27px,5vw,39px);margin:14px 0}
+.hero p{line-height:1.9;color:#e0efff;margin:0}
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:12px;margin:20px 0;
+}
+.stat{
+  background:var(--panel);border:1px solid var(--border);
+  padding:17px;border-radius:14px;text-align:center;
+}
+.stat strong{display:block;font-size:24px;color:var(--cyan)}
+.stat span{font-size:12px;color:var(--muted)}
+.section-title{margin:35px 0 17px;font-size:23px}
+.languages{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:15px;
+}
+.language{
+  display:block;background:var(--panel);
+  border:1px solid var(--border);border-radius:16px;
+  padding:20px;transition:.2s;
+}
+.language:hover{
+  transform:translateY(-4px);border-color:var(--cyan);
+  background:var(--panel2);
+}
+.icon{font-size:32px}
+.language h3{margin:12px 0 8px;font-size:19px}
+.language p{
+  color:var(--muted);font-size:13px;line-height:1.8;
+  min-height:42px;
+}
+.open{color:var(--cyan);font-size:13px;font-weight:bold}
+.levels{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:12px;
+}
+.level{
+  padding:17px;background:var(--panel);
+  border:1px solid var(--border);border-radius:13px;
+}
+.level strong{display:block;margin-bottom:8px}
+.level span{font-size:12px;color:var(--muted)}
+.green{color:#42db9b}.blue{color:#54b7ff}
+.orange{color:#ffbd59}.red{color:#ff7777}
+.info{
+  margin-top:28px;background:var(--panel);
+  border:1px solid var(--border);border-radius:16px;padding:22px;
+}
+.info h3{color:var(--cyan);margin-top:0}
+.info ul{padding-right:20px;line-height:2.2;color:#d4e1f2}
+.note{
+  margin-top:20px;padding:18px;border-radius:13px;
+  background:#0c2036;border:1px solid var(--border);
+  color:var(--muted);font-size:13px;line-height:1.9;
+}
+footer{
+  text-align:center;padding:23px;border-top:1px solid var(--border);
+  color:#8298b2;font-size:13px;
+}
+@media(max-width:550px){
+  header{padding:15px 4%}
+  .logo{font-size:14px}
+  .stats{grid-template-columns:1fr}
+  .hero{padding:27px 19px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">ABDELWAHAB SAYED</div>
+  <a class="back" href="../index.html">العودة لمركز الاختبارات ↩</a>
+</header>
+
+<main>
+
+<section class="hero">
+  <small>PROGRAMMING EXAMINATIONS</small>
+  <h1>💻 اختبارات البرمجة</h1>
+  <p>
+    اختبر مستواك البرمجي من الأساسيات حتى الاحتراف.
+    تعلم التفكير المنطقي، وحل المشكلات، وتحليل الأكواد،
+    واستعد للتحديات البرمجية الحقيقية.
+  </p>
+</section>
+
+<section class="stats">
+  <div class="stat">
+    <strong>10</strong>
+    <span>لغات وتقنيات برمجية</span>
+  </div>
+  <div class="stat">
+    <strong>04</strong>
+    <span>مستويات صعوبة</span>
+  </div>
+  <div class="stat">
+    <strong>30</strong>
+    <span>سؤالًا في الامتحان الشامل</span>
+  </div>
+</section>
+
+<h2 class="section-title">اختر لغة البرمجة</h2>
+
+<section class="languages">
+
+<a class="language" href="python.html">
+  <div class="icon">🐍</div>
+  <h3>Python</h3>
+  <p>الأساسيات، الدوال، هياكل البيانات، OOP والخوارزميات.</p>
+  <span class="open">اختبارات Python ←</span>
+</a>
+
+<a class="language" href="cpp.html">
+  <div class="icon">⚙️</div>
+  <h3>C++</h3>
+  <p>المتغيرات، الشروط، الحلقات، الدوال، المؤشرات وOOP.</p>
+  <span class="open">اختبارات C++ ←</span>
+</a>
+
+<a class="language" href="java.html">
+  <div class="icon">☕</div>
+  <h3>Java</h3>
+  <p>البرمجة الكائنية، الكلاسات، الوراثة ومعالجة الأخطاء.</p>
+  <span class="open">اختبارات Java ←</span>
+</a>
+
+<a class="language" href="javascript.html">
+  <div class="icon">🟨</div>
+  <h3>JavaScript</h3>
+  <p>المتغيرات، الدوال، DOM، الأحداث والبرمجة غير المتزامنة.</p>
+  <span class="open">اختبارات JavaScript ←</span>
+</a>
+
+<a class="language" href="html.html">
+  <div class="icon">🌐</div>
+  <h3>HTML</h3>
+  <p>بناء صفحات الويب والعناصر والنماذج والتنظيم الدلالي.</p>
+  <span class="open">اختبارات HTML ←</span>
+</a>
+
+<a class="language" href="css.html">
+  <div class="icon">🎨</div>
+  <h3>CSS</h3>
+  <p>التنسيق والألوان وFlexbox وGrid والتصميم المتجاوب.</p>
+  <span class="open">اختبارات CSS ←</span>
+</a>
+
+<a class="language" href="php.html">
+  <div class="icon">🐘</div>
+  <h3>PHP</h3>
+  <p>المتغيرات والدوال والنماذج والتعامل مع قواعد البيانات.</p>
+  <span class="open">اختبارات PHP ←</span>
+</a>
+
+<a class="language" href="sql.html">
+  <div class="icon">🗄️</div>
+  <h3>SQL</h3>
+  <p>الاستعلامات والجداول والربط والتجميع وإدارة البيانات.</p>
+  <span class="open">اختبارات SQL ←</span>
+</a>
+
+<a class="language" href="typescript.html">
+  <div class="icon">🔷</div>
+  <h3>TypeScript</h3>
+  <p>الأنواع والواجهات والكلاسات والأنظمة البرمجية المنظمة.</p>
+  <span class="open">اختبارات TypeScript ←</span>
+</a>
+
+<a class="language" href="csharp.html">
+  <div class="icon">🟣</div>
+  <h3>C#</h3>
+  <p>البرمجة الكائنية و.NET والاستثناءات وهياكل البيانات.</p>
+  <span class="open">اختبارات C# ←</span>
+</a>
+
+</section>
+
+<h2 class="section-title">مستويات الاختبارات</h2>
+
+<section class="levels">
+  <div class="level">
+    <strong class="green">01 — Beginner</strong>
+    <span>تأسيسي: المفاهيم والقواعد الأساسية.</span>
+  </div>
+  <div class="level">
+    <strong class="blue">02 — Intermediate</strong>
+    <span>متوسط: تطبيق المفاهيم وكتابة الأكواد.</span>
+  </div>
+  <div class="level">
+    <strong class="orange">03 — Advanced</strong>
+    <span>متقدم: تحليل الأكواد وحل المشكلات المركبة.</span>
+  </div>
+  <div class="level">
+    <strong class="red">04 — Expert</strong>
+    <span>احترافي: تحديات وخوارزميات وأسئلة صعبة جدًا.</span>
+  </div>
+</section>
+
+<section class="info">
+  <h3>🏆 مواصفات الامتحانات البرمجية</h3>
+  <ul>
+    <li>اختبارات تدريبية منفصلة لكل موضوع.</li>
+    <li>امتحان شامل من 30 سؤالًا لكل لغة.</li>
+    <li>مدة افتراضية 90 دقيقة للامتحان الشامل.</li>
+    <li>أسئلة توقع ناتج الكود وتحليل التنفيذ.</li>
+    <li>اكتشاف الأخطاء البرمجية وتصحيحها.</li>
+    <li>إكمال الأكواد واختيار الحل الصحيح.</li>
+    <li>مسائل خوارزميات وتفكير منطقي.</li>
+    <li>مؤقت وتنقل بين الأسئلة وتسليم تلقائي.</li>
+    <li>تصحيح فوري بعد التسليم وشرح تفصيلي.</li>
+    <li>مراجعة الأخطاء وإعادة الاختبار.</li>
+  </ul>
+</section>
+
+<div class="note">
+  <strong>ملاحظة:</strong>
+  هذه الصفحة بوابة اختيار لغة البرمجة.
+  الاختبارات الفعلية ستُجهّز داخل صفحات اللغات،
+  بأسئلة صحيحة ومراجعة ومناسبة لمستوى كل لغة.
+  لن نعتبر الصفحة مكتملة بمجرد عرض أسماء اللغات.
+</div>
+
+</main>
+
+<footer>
+  © 2026 ABDELWAHAB SAYED
+  <br>منصة البشمهندس عبدالوهاب سيد التعليمية
+</footer>
+
+</body>
+</html>
