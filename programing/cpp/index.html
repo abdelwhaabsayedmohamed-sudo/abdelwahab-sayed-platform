@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C++ Academy | ABDELWAHAB SAYED</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Tahoma,Arial,sans-serif;background:#071426;color:#e8f1ff;line-height:1.9}
+header{background:#0c203b;border-bottom:1px solid #1c4165;padding:22px 7%}
+header a{color:#55d6ff;text-decoration:none}
+.hero{padding:55px 7%;background:linear-gradient(135deg,#102d50,#071426)}
+.hero h1{color:#67c8ff;font-size:36px;margin-bottom:12px}
+.hero p{color:#c5d5e8;max-width:750px}
+.container{width:86%;max-width:1050px;margin:35px auto}
+.card{background:#10233d;border:1px solid #1c4165;border-radius:15px;padding:25px;margin-bottom:24px}
+h2{color:#67c8ff;margin-bottom:15px}
+h3{color:#a8ddff;margin:18px 0 8px}
+p,li{color:#d0dced}
+ul,ol{padding-right:25px}
+.code{direction:ltr;text-align:left;white-space:pre-wrap;overflow-x:auto;background:#050e1b;color:#a9edff;border:1px solid #234665;border-radius:10px;padding:18px;margin:14px 0;font-family:Consolas,monospace;font-size:14px}
+.note{background:#102f43;border-right:4px solid #67c8ff;padding:14px;border-radius:8px;margin-top:15px}
+.lesson-tag{display:inline-block;background:#173c57;color:#a8ddff;padding:4px 12px;border-radius:20px;margin-bottom:12px}
+.exercise{background:#142c46;border:1px dashed #67c8ff;border-radius:10px;padding:18px;margin-top:15px}
+footer{text-align:center;padding:25px;color:#91a9c4;border-top:1px solid #1c4165}
+@media(max-width:600px){.hero h1{font-size:29px}.container{width:92%}.card{padding:18px}}
+</style>
+</head>
+<body>
+
+<header>
+<a href="../index.html">← العودة إلى أكاديمية البرمجة</a>
+</header>
+
+<section class="hero">
+<h1>C++ Academy 🚀</h1>
+<p>تعلم C++ من البداية، وافهم أساسيات البرمجة والخوارزميات وهياكل البيانات وحل المشكلات.</p>
+</section>
+
+<main class="container">
+
+<section class="card">
+<h2>مرحباً بك في مسار C++</h2>
+<p>
+C++ لغة برمجة قوية وعالية الأداء، تُستخدم في تطوير الألعاب والأنظمة والبرامج التي تحتاج إلى سرعة وكفاءة.
+كما أنها لغة مهمة لفهم أساسيات علوم الحاسب والخوارزميات.
+</p>
+<h3>ماذا ستتعلم؟</h3>
+<ul>
+<li>مقدمة إلى C++ وإعداد بيئة العمل.</li>
+<li>Variables و Data Types.</li>
+<li>Input و Output.</li>
+<li>Operators و Conditions.</li>
+<li>Loops.</li>
+<li>Functions.</li>
+<li>Arrays و Strings.</li>
+<li>Pointers و References.</li>
+<li>Structures و Classes و OOP.</li>
+<li>STL و Data Structures.</li>
+<li>Algorithms و Problem Solving.</li>
+<li>مشروعات عملية.</li>
+</ul>
+</section>
+
+<section class="card">
+<span class="lesson-tag">الدرس الأول</span>
+<h2>مقدمة إلى C++</h2>
+
+<h3>1. ما هي C++؟</h3>
+<p>
+C++ لغة برمجة تُستخدم لإنشاء البرامج والتطبيقات.
+تتميز بالأداء العالي، وتمنح المبرمج تحكماً كبيراً في موارد الحاسوب.
+</p>
+
+<h3>2. أول برنامج في C++</h3>
+<p>هذا مثال بسيط لطباعة رسالة على الشاشة:</p>
+
+<div class="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "Hello World";
+    return 0;
+}</div>
+
+<h3>3. شرح أجزاء البرنامج</h3>
+<ul>
+<li><b>#include &lt;iostream&gt;:</b> تضمين مكتبة الإدخال والإخراج.</li>
+<li><b>using namespace std:</b> تسمح باستخدام أسماء المكتبة القياسية دون كتابة std كل مرة.</li>
+<li><b>int main():</b> الدالة الرئيسية التي يبدأ منها تنفيذ البرنامج.</li>
+<li><b>cout:</b> تستخدم لطباعة البيانات.</li>
+<li><b>return 0:</b> تشير إلى انتهاء البرنامج بنجاح.</li>
+</ul>
+
+<h3>4. طباعة أكثر من سطر</h3>
+<div class="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "Welcome" &lt;&lt; endl;
+    cout &lt;&lt; "I am learning C++" &lt;&lt; endl;
+    cout &lt;&lt; "Programming Academy";
+    return 0;
+}</div>
+
+<p>
+endl تنقل المؤشر إلى سطر جديد بعد الطباعة.
+ويمكن أيضاً استخدام الرمز \n داخل النص.
+</p>
+
+<h3>5. التعليقات Comments</h3>
+<p>التعليقات تُستخدم لشرح الكود ولا ينفذها المترجم.</p>
+
+<div class="code">// Single-line comment
+
+/*
+Multi-line
+comment
+*/</div>
+
+<h3>6. الفرق بين Compiler و Code</h3>
+<p>
+نكتب الكود المصدري Source Code، ثم يقوم Compiler بترجمته إلى برنامج قابل للتنفيذ.
+</p>
+
+<div class="note">
+<b>قاعدة مهمة:</b>
+في C++ يجب إنهاء معظم التعليمات البرمجية بالفاصلة المنقوطة ;،
+لكن لا نضعها بعد تعريف الدالة أو بعد الأقواس التي تحدد جسمها.
+</div>
+</section>
+
+<section class="card">
+<h2>تجربة عملية</h2>
+<p>جرّب كتابة البرنامج التالي:</p>
+<div class="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; "My Name: Abdelwahab" &lt;&lt; endl;
+    cout &lt;&lt; "C++ Academy" &lt;&lt; endl;
+    cout &lt;&lt; 100 + 200 &lt;&lt; endl;
+    return 0;
+}</div>
+<p>الناتج المتوقع:</p>
+<div class="code">My Name: Abdelwahab
+C++ Academy
+300</div>
+</section>
+
+<section class="card">
+<h2>ملخص الدرس الأول</h2>
+<ol>
+<li>C++ لغة برمجة عالية الأداء.</li>
+<li>نستخدم iostream للإدخال والإخراج.</li>
+<li>نستخدم main كنقطة بداية البرنامج.</li>
+<li>cout لطباعة البيانات.</li>
+<li>endl أو \n للانتقال إلى سطر جديد.</li>
+<li>معظم التعليمات تنتهي بعلامة ;.</li>
+</ol>
+</section>
+
+<section class="card">
+<h2>تدريبات الدرس الأول</h2>
+<div class="exercise">
+<h3>التدريب الأول</h3>
+<p>اكتب برنامجاً يطبع اسمك باستخدام cout.</p>
+</div>
+<div class="exercise">
+<h3>التدريب الثاني</h3>
+<p>اكتب برنامجاً يطبع ثلاث جمل في ثلاثة أسطر.</p>
+</div>
+<div class="exercise">
+<h3>التدريب الثالث</h3>
+<p>اكتب برنامجاً يطبع ناتج 250 + 750.</p>
+</div>
+<div class="exercise">
+<h3>التدريب الرابع</h3>
+<p>اشرح وظيفة main و cout و return 0.</p>
+</div>
+</section>
+
+<section class="card">
+<h2>خريطة الدروس القادمة</h2>
+<ol>
+<li>مقدمة إلى C++.</li>
+<li>Variables و Data Types.</li>
+<li>Input و Output.</li>
+<li>Operators.</li>
+<li>Conditions.</li>
+<li>Loops.</li>
+<li>Functions.</li>
+<li>Arrays و Strings.</li>
+<li>Pointers و References.</li>
+<li>Structures.</li>
+<li>OOP و Classes.</li>
+<li>Inheritance و Polymorphism.</li>
+<li>STL.</li>
+<li>Data Structures.</li>
+<li>Algorithms و Problem Solving.</li>
+<li>مشروعات تطبيقية.</li>
+</ol>
+</section>
+
+</main>
+
+<footer>
+ABDELWAHAB SAYED | Programming Academy
+<br>
+جميع الحقوق محفوظة © 2026
+</footer>
+
+</body>
+</html>
