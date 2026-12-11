@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Academy | ABDELWAHAB SAYED</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Tahoma,Arial,sans-serif;background:#071426;color:#e8f1ff;line-height:1.9}
+header{background:#0c203b;border-bottom:1px solid #1c4165;padding:22px 7%}
+header a{color:#55d6ff;text-decoration:none}
+.hero{padding:55px 7%;background:linear-gradient(135deg,#102d50,#071426)}
+.hero h1{color:#ffd75e;font-size:36px;margin-bottom:12px}
+.hero p{color:#c5d5e8;max-width:750px}
+.container{width:86%;max-width:1050px;margin:35px auto}
+.card{background:#10233d;border:1px solid #1c4165;border-radius:15px;padding:25px;margin-bottom:24px}
+h2{color:#ffd75e;margin-bottom:15px}
+h3{color:#ffe69a;margin:18px 0 8px}
+p,li{color:#d0dced}
+ul,ol{padding-right:25px}
+.code{direction:ltr;text-align:left;white-space:pre-wrap;overflow-x:auto;background:#050e1b;color:#a9edff;border:1px solid #234665;border-radius:10px;padding:18px;margin:14px 0;font-family:Consolas,monospace;font-size:14px}
+.note{background:#102f43;border-right:4px solid #ffd75e;padding:14px;border-radius:8px;margin-top:15px}
+.lesson-tag{display:inline-block;background:#49401d;color:#ffe69a;padding:4px 12px;border-radius:20px;margin-bottom:12px}
+.exercise{background:#142c46;border:1px dashed #ffd75e;border-radius:10px;padding:18px;margin-top:15px}
+footer{text-align:center;padding:25px;color:#91a9c4;border-top:1px solid #1c4165}
+@media(max-width:600px){.hero h1{font-size:29px}.container{width:92%}.card{padding:18px}}
+</style>
+</head>
+<body>
+
+<header>
+<a href="../index.html">← العودة إلى أكاديمية البرمجة</a>
+</header>
+
+<section class="hero">
+<h1>Python Academy 🐍</h1>
+<p>ابدأ تعلم Python من الصفر، وتدرج في البرمجة وحل المشكلات وبناء التطبيقات ومشروعات الذكاء الاصطناعي.</p>
+</section>
+
+<main class="container">
+
+<section class="card">
+<h2>مرحباً بك في مسار Python</h2>
+<p>
+Python لغة برمجة عالية المستوى، تتميز بسهولة قراءة الكود وتعدد استخداماتها.
+تُستخدم في تطوير التطبيقات وتحليل البيانات والذكاء الاصطناعي والأتمتة.
+</p>
+<h3>ماذا ستتعلم؟</h3>
+<ul>
+<li>أساسيات Python وطريقة تشغيل البرامج.</li>
+<li>Variables و Data Types.</li>
+<li>Input و Output.</li>
+<li>Operators و Conditions.</li>
+<li>Loops.</li>
+<li>Strings و Lists و Tuples و Sets و Dictionaries.</li>
+<li>Functions.</li>
+<li>Files و Exceptions.</li>
+<li>OOP و Classes و Inheritance.</li>
+<li>Libraries و Modules.</li>
+<li>مشروعات عملية وتطبيقات في الذكاء الاصطناعي.</li>
+</ul>
+</section>
+
+<section class="card">
+<span class="lesson-tag">الدرس الأول</span>
+<h2>مقدمة إلى Python</h2>
+
+<h3>1. ما هي Python؟</h3>
+<p>
+Python لغة برمجة نستخدمها لكتابة تعليمات يفهمها الحاسوب وينفذها.
+يمكن استخدامها في مجالات كثيرة، مثل تطوير الويب وتحليل البيانات والذكاء الاصطناعي.
+</p>
+
+<h3>2. لماذا نتعلم Python؟</h3>
+<ul>
+<li>سهلة القراءة مقارنة بلغات كثيرة.</li>
+<li>لها استخدامات متعددة.</li>
+<li>تحتوي على مكتبات قوية.</li>
+<li>مهمة في مجالات Data Science و AI.</li>
+</ul>
+
+<h3>3. أول برنامج في Python</h3>
+<p>الأمر print يُستخدم لعرض البيانات على الشاشة.</p>
+
+<div class="code">print("Hello World")</div>
+
+<p>الناتج:</p>
+<div class="code">Hello World</div>
+
+<h3>4. طباعة أكثر من قيمة</h3>
+<div class="code">print("My name is")
+print("Abdelwahab")
+print(2026)</div>
+
+<p>كل أمر print يعرض نتيجته في سطر جديد افتراضياً.</p>
+
+<h3>5. العمليات الحسابية</h3>
+<p>يمكن استخدام Python لإجراء العمليات الحسابية:</p>
+
+<div class="code">print(10 + 5)
+print(10 - 5)
+print(10 * 5)
+print(10 / 5)</div>
+
+<p>الناتج:</p>
+<div class="code">15
+5
+50
+2.0</div>
+
+<h3>6. التعليقات Comments</h3>
+<p>التعليقات تُستخدم لشرح الكود ولا يتم تنفيذها.</p>
+
+<div class="code"># This is a comment
+
+print("Welcome to Python")</div>
+
+<div class="note">
+<b>قاعدة مهمة:</b>
+في Python لا نحتاج إلى كتابة الفاصلة المنقوطة ; في نهاية كل أمر.
+كما أن المسافات البادئة Indentation مهمة في تنظيم الكود وتحديد الكتل البرمجية.
+</div>
+</section>
+
+<section class="card">
+<h2>تجربة عملية</h2>
+<p>اكتب البرنامج التالي وشاهد الناتج:</p>
+
+<div class="code">print("====================")
+print("   PYTHON ACADEMY")
+print("====================")
+print("Welcome to programming!")
+print("I am learning Python.")
+print(20 + 30)</div>
+
+<h3>تحدي بسيط</h3>
+<p>عدّل البرنامج ليعرض اسمك واسم أكاديمية البرمجة ونتيجة جمع رقمين تختارهما.</p>
+</section>
+
+<section class="card">
+<h2>ملخص الدرس الأول</h2>
+<ol>
+<li>Python لغة برمجة متعددة الاستخدامات.</li>
+<li>print() لعرض البيانات.</li>
+<li>يمكن إجراء العمليات الحسابية مباشرة.</li>
+<li>نستخدم # لكتابة تعليق.</li>
+<li>Indentation من القواعد المهمة في Python.</li>
+</ol>
+</section>
+
+<section class="card">
+<h2>تدريبات الدرس الأول</h2>
+<div class="exercise">
+<h3>التدريب الأول</h3>
+<p>اكتب برنامجاً يطبع اسمك على الشاشة.</p>
+</div>
+<div class="exercise">
+<h3>التدريب الثاني</h3>
+<p>اكتب برنامجاً يطبع نتيجة 125 + 375.</p>
+</div>
+<div class="exercise">
+<h3>التدريب الثالث</h3>
+<p>اكتب برنامجاً يطبع ثلاث رسائل، كل رسالة في سطر مستقل.</p>
+</div>
+<div class="exercise">
+<h3>التدريب الرابع</h3>
+<p>اكتب تعليقاً باستخدام # ثم اطبع رسالة ترحيب.</p>
+</div>
+</section>
+
+<section class="card">
+<h2>خريطة الدروس القادمة</h2>
+<ol>
+<li>مقدمة إلى Python.</li>
+<li>Variables.</li>
+<li>Data Types.</li>
+<li>Type Casting.</li>
+<li>Input و Output.</li>
+<li>Operators.</li>
+<li>Conditions.</li>
+<li>Loops.</li>
+<li>Strings.</li>
+<li>Lists و Tuples.</li>
+<li>Sets و Dictionaries.</li>
+<li>Functions.</li>
+<li>Files و Exceptions.</li>
+<li>OOP و Classes.</li>
+<li>Modules و Libraries.</li>
+<li>مشروعات تطبيقية.</li>
+</ol>
+</section>
+
+</main>
+
+<footer>
+ABDELWAHAB SAYED | Programming Academy
+<br>
+جميع الحقوق محفوظة © 2026
+</footer>
+
+</body>
+</html>
