@@ -1,0 +1,620 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Python Comprehensive Exam - ABDELWAHAB SAYED">
+  <title>Python Comprehensive Exam | ABDELWAHAB SAYED</title>
+  <link rel="stylesheet" href="../assets/exams.css">
+  <style>
+    .page-top {
+      width: min(1100px, 94%);
+      margin: 22px auto 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .back-link {
+      color: #22d3ee;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .exam-intro {
+      width: min(1100px, 94%);
+      margin: 18px auto;
+      padding: 20px;
+      background: #10233d;
+      border: 1px solid #29415f;
+      border-radius: 16px;
+      line-height: 1.9;
+    }
+    .exam-intro h1 {
+      color: #22d3ee;
+      margin-top: 0;
+    }
+    .exam-intro ul {
+      padding-right: 22px;
+    }
+    .code-question {
+      display: block;
+      direction: ltr;
+      text-align: left;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      background: #071426;
+      border: 1px solid #29415f;
+      border-radius: 10px;
+      padding: 14px;
+      margin: 12px 0;
+      color: #a5f3fc;
+      font-family: Consolas, monospace;
+      font-size: 14px;
+    }
+    .page-footer {
+      text-align: center;
+      color: #a9b8ca;
+      padding: 20px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-top">
+    <strong>ABDELWAHAB SAYED | EXAMS CENTER</strong>
+    <a class="back-link" href="index.html">العودة إلى امتحانات البرمجة ←</a>
+  </div>
+
+  <section class="exam-intro">
+    <h1>Python – Comprehensive Exam</h1>
+    <p>
+      امتحان شامل لقياس مستواك في Python، بداية من الأساسيات
+      وحتى التعامل مع الأكواد والمسائل الأكثر تقدمًا.
+    </p>
+    <ul>
+      <li>عدد الأسئلة: 30 سؤالًا.</li>
+      <li>الوقت المحدد: 90 دقيقة.</li>
+      <li>المستويات: تأسيسي، متوسط، متقدم، واحترافي.</li>
+      <li>التصحيح والنتيجة والشرح بعد تسليم الامتحان.</li>
+    </ul>
+    <p><strong>تنبيه:</strong> اقرأ كل سؤال بعناية، وراجع ناتج الكود قبل اختيار إجابتك.</p>
+  </section>
+
+  <main id="exam-app"></main>
+
+  <footer class="page-footer">
+    ABDELWAHAB SAYED EDUCATIONAL PLATFORM
+    <br>
+    Python Programming Exams
+  </footer>
+
+  <script>
+    window.EXAM_CONFIG = {
+      title: "Python Comprehensive Exam",
+      subject: "Python",
+      durationMinutes: 90,
+
+      questions: [
+
+        // المستوى التأسيسي: 1 - 8
+
+        {
+          difficulty: "تأسيسي",
+          question: `ما نوع البيانات الناتج من التعبير التالي؟
+
+type(10 / 2)`,
+          options: ["int", "float", "str", "bool"],
+          answer: 1,
+          explanation: "القسمة العادية / في Python تُرجع قيمة من النوع float حتى لو كانت النتيجة عددًا صحيحًا مثل 5.0."
+        },
+
+        {
+          difficulty: "تأسيسي",
+          question: `ما ناتج الكود التالي؟
+
+x = 7
+y = 2
+print(x // y)`,
+          options: ["3.5", "4", "3", "1"],
+          answer: 2,
+          explanation: "العامل // ينفذ القسمة الأرضية، أي يحذف الجزء العشري. لذلك 7 // 2 تساوي 3."
+        },
+
+        {
+          difficulty: "تأسيسي",
+          question: `أي اختيار يُستخدم لإنشاء قائمة List في Python؟`,
+          options: [
+            "{1, 2, 3}",
+            "(1, 2, 3)",
+            "[1, 2, 3]",
+            "None"
+          ],
+          answer: 2,
+          explanation: "القائمة List تُكتب بين أقواس مربعة []. أما الأقواس () فتُستخدم غالبًا للـ Tuple، والأقواس {} قد تنشئ Set أو Dictionary."
+        },
+
+        {
+          difficulty: "تأسيسي",
+          question: `ما ناتج الكود التالي؟
+
+name = "Python"
+print(name[0])`,
+          options: ["P", "y", "Python", "Error"],
+          answer: 0,
+          explanation: "الفهرسة Indexing تبدأ من الصفر، لذلك name[0] تُرجع أول حرف وهو P."
+        },
+
+        {
+          difficulty: "تأسيسي",
+          question: `ما ناتج الكود التالي؟
+
+x = 5
+if x > 3:
+    print("A")
+else:
+    print("B")`,
+          options: ["B", "A", "A ثم B", "لا شيء"],
+          answer: 1,
+          explanation: "بما أن 5 أكبر من 3 فالشرط True، وبالتالي ينفذ فرع if ويطبع A."
+        },
+
+        {
+          difficulty: "تأسيسي",
+          question: `أي كلمة محجوزة تُستخدم لتعريف Function في Python؟`,
+          options: ["function", "define", "def", "fun"],
+          answer: 2,
+          explanation: "الكلمة المحجوزة def هي التي نستخدمها لتعريف الدوال في Python."
+        },
+
+        {
+          difficulty: "تأسيسي",
+          question: `ما ناتج الكود التالي؟
+
+for i in range(1, 4):
+    print(i, end=" ")`,
+          options: ["0 1 2 3", "1 2 3", "1 2 3 4", "2 3 4"],
+          answer: 1,
+          explanation: "range(1, 4) تبدأ من 1 وتتوقف قبل 4، لذلك القيم هي 1 و2 و3."
+        },
+
+        {
+          difficulty: "تأسيسي",
+          question: `ما القيمة المنطقية الناتجة من bool([])؟`,
+          options: ["True", "False", "None", "Error"],
+          answer: 1,
+          explanation: "القائمة الفارغة تُعتبر قيمة False في السياق المنطقي في Python."
+        },
+
+        // المستوى المتوسط: 9 - 16
+
+        {
+          difficulty: "متوسط",
+          question: `ما ناتج الكود التالي؟
+
+numbers = [10, 20, 30, 40]
+print(numbers[-2])`,
+          options: ["10", "20", "30", "40"],
+          answer: 2,
+          explanation: "الفهرسة السالبة تبدأ من نهاية القائمة؛ -1 هو العنصر الأخير و-2 هو العنصر قبل الأخير، أي 30."
+        },
+
+        {
+          difficulty: "متوسط",
+          question: `ما ناتج الكود التالي؟
+
+x = [1, 2]
+x.append([3, 4])
+print(len(x))`,
+          options: ["2", "3", "4", "Error"],
+          answer: 1,
+          explanation: "append يضيف العنصر كعنصر واحد. القائمة [3, 4] أُضيفت كعنصر ثالث، لذلك طول القائمة أصبح 3."
+        },
+
+        {
+          difficulty: "متوسط",
+          question: `ما ناتج الكود التالي؟
+
+def calculate(a, b=3):
+    return a * b
+
+print(calculate(4))`,
+          options: ["4", "7", "12", "Error"],
+          answer: 2,
+          explanation: "المعامل b له قيمة افتراضية 3. عند استدعاء calculate(4) تصبح العملية 4 * 3 والناتج 12."
+        },
+
+        {
+          difficulty: "متوسط",
+          question: `ما ناتج الكود التالي؟
+
+x = 10
+
+def test():
+    x = 5
+    return x
+
+print(test(), x)`,
+          options: ["5 5", "10 10", "5 10", "10 5"],
+          answer: 2,
+          explanation: "المتغير x داخل الدالة Local، وهو مستقل عن المتغير x خارجها Global. لذلك تطبع الدالة 5 ثم تُطبع القيمة الخارجية 10."
+        },
+
+        {
+          difficulty: "متوسط",
+          question: `ما ناتج الكود التالي؟
+
+data = {"a": 10, "b": 20}
+print(data.get("c", 0))`,
+          options: ["None", "0", "Error", "c"],
+          answer: 1,
+          explanation: "الدالة get تبحث عن المفتاح c. ولأنه غير موجود، تُرجع القيمة الافتراضية 0 بدلًا من حدوث KeyError."
+        },
+
+        {
+          difficulty: "متوسط",
+          question: `ما ناتج الكود التالي؟
+
+values = [1, 2, 3, 4, 5]
+print(values[1:4])`,
+          options: [
+            "[1, 2, 3]",
+            "[2, 3, 4]",
+            "[2, 3, 4, 5]",
+            "[1, 2, 3, 4]"
+          ],
+          answer: 1,
+          explanation: "التقطيع Slicing يبدأ من الفهرس 1 ويقف قبل الفهرس 4، فيُرجع العناصر ذات الفهارس 1 و2 و3."
+        },
+
+        {
+          difficulty: "متوسط",
+          question: `أي عبارة صحيحة عن Tuple في Python؟`,
+          options: [
+            "يمكن تغيير عناصرها مباشرة",
+            "تُكتب دائمًا بين أقواس مربعة",
+            "هي نوع بيانات غير قابل للتغيير Immutable",
+            "لا يمكن أن تحتوي على أرقام"
+          ],
+          answer: 2,
+          explanation: "الـ Tuple غير قابلة للتغيير بعد إنشائها، وتُكتب غالبًا بين أقواس دائرية."
+        },
+
+        {
+          difficulty: "متوسط",
+          question: `ما ناتج الكود التالي؟
+
+try:
+    result = 10 / 0
+except ZeroDivisionError:
+    result = "Error"
+
+print(result)`,
+          options: ["0", "10", "Error", "ZeroDivisionError"],
+          answer: 2,
+          explanation: "القسمة على صفر ترفع استثناء ZeroDivisionError، ويتم التعامل معه داخل except وإسناد النص Error إلى result."
+        },
+
+        // المستوى المتقدم: 17 - 23
+
+        {
+          difficulty: "متقدم",
+          question: `ما ناتج الكود التالي؟
+
+a = [1, 2, 3]
+b = a
+b[0] = 99
+
+print(a)`,
+          options: [
+            "[1, 2, 3]",
+            "[99, 2, 3]",
+            "[99]",
+            "Error"
+          ],
+          answer: 1,
+          explanation: "الإسناد b = a لا ينشئ نسخة جديدة؛ المتغيران يشيران إلى نفس القائمة في الذاكرة. لذلك تعديل b يغير القائمة التي يشير إليها a أيضًا."
+        },
+
+        {
+          difficulty: "متقدم",
+          question: `ما ناتج الكود التالي؟
+
+def add_item(item, items=[]):
+    items.append(item)
+    return items
+
+print(add_item(1))
+print(add_item(2))`,
+          options: [
+            "[1] ثم [2]",
+            "[1] ثم [1, 2]",
+            "[1, 2] ثم [1, 2]",
+            "Error"
+          ],
+          answer: 1,
+          explanation: "القيمة الافتراضية للقائمة تُنشأ مرة واحدة عند تعريف الدالة، وتُعاد الاستفادة من نفس القائمة في الاستدعاء التالي. لذلك النتيجة الأولى [1] والثانية [1, 2]."
+        },
+
+        {
+          difficulty: "متقدم",
+          question: `ما ناتج الكود التالي؟
+
+numbers = [1, 2, 3, 4, 5]
+result = [x * 2 for x in numbers if x % 2 == 0]
+
+print(result)`,
+          options: [
+            "[2, 4, 6, 8, 10]",
+            "[4, 8]",
+            "[2, 6, 10]",
+            "[1, 3, 5]"
+          ],
+          answer: 1,
+          explanation: "List Comprehension تختار الأعداد الزوجية فقط، وهي 2 و4، ثم تضرب كل عدد في 2، فتكون النتيجة [4, 8]."
+        },
+
+        {
+          difficulty: "متقدم",
+          question: `ما ناتج الكود التالي؟
+
+def outer():
+    x = 10
+
+    def inner():
+        nonlocal x
+        x += 5
+
+    inner()
+    return x
+
+print(outer())`,
+          options: ["10", "5", "15", "Error"],
+          answer: 2,
+          explanation: "الكلمة nonlocal تسمح للدالة الداخلية بتعديل متغير موجود في أقرب نطاق دالة خارجي. لذلك تصبح x مساوية 15."
+        },
+
+        {
+          difficulty: "متقدم",
+          question: `ما ناتج الكود التالي؟
+
+class Counter:
+    count = 0
+
+    def __init__(self):
+        Counter.count += 1
+
+a = Counter()
+b = Counter()
+c = Counter()
+
+print(Counter.count)`,
+          options: ["0", "1", "2", "3"],
+          answer: 3,
+          explanation: "count متغير Class مشترك بين الكائنات. كل مرة يُنشأ كائن جديد تزيد قيمته بمقدار واحد، وبعد إنشاء ثلاثة كائنات تصبح القيمة 3."
+        },
+
+        {
+          difficulty: "متقدم",
+          question: `ما ناتج الكود التالي؟
+
+text = "programming"
+print(text[::2])`,
+          options: [
+            "programming",
+            "pormig",
+            "rgamn",
+            "prgmn"
+          ],
+          answer: 1,
+          explanation: "الخطوة 2 في Slicing تعني اختيار حرف وترك الحرف التالي. الناتج هو pormig."
+        },
+
+        {
+          difficulty: "متقدم",
+          question: `أي اختيار يُنشئ Generator Expression وليس List Comprehension؟`,
+          options: [
+            "[x * 2 for x in range(5)]",
+            "{x * 2 for x in range(5)}",
+            "(x * 2 for x in range(5))",
+            "{x: x * 2 for x in range(5)}"
+          ],
+          answer: 2,
+          explanation: "استخدام الأقواس الدائرية حول تعبير التوليد ينشئ Generator Expression، الذي ينتج القيم عند الحاجة بدلًا من بناء قائمة كاملة مباشرة."
+        },
+
+        // المستوى الاحترافي: 24 - 30
+
+        {
+          difficulty: "احترافي",
+          question: `ما ناتج الكود التالي؟
+
+def make_functions():
+    return [lambda: i for i in range(3)]
+
+functions = make_functions()
+print([f() for f in functions])`,
+          options: [
+            "[0, 1, 2]",
+            "[1, 2, 3]",
+            "[2, 2, 2]",
+            "[0, 0, 0]"
+          ],
+          answer: 2,
+          explanation: "الدوال lambda هنا تحتفظ بمرجع المتغير i، ولا تحفظ قيمته وقت الإنشاء. عند تنفيذها لاحقًا تكون الحلقة انتهت وأصبحت i تساوي 2، لذلك النتيجة [2, 2, 2]."
+        },
+
+        {
+          difficulty: "احترافي",
+          question: `ما ناتج الكود التالي؟
+
+class A:
+    def show(self):
+        return "A"
+
+class B(A):
+    def show(self):
+        return "B"
+
+class C(A):
+    def show(self):
+        return "C"
+
+class D(B, C):
+    pass
+
+print(D().show())`,
+          options: ["A", "B", "C", "Error"],
+          answer: 1,
+          explanation: "Python تستخدم Method Resolution Order (MRO) لتحديد ترتيب البحث عن الدوال. في هذا المثال يأتي B قبل C في ترتيب D، لذلك تُنفذ دالة show الموجودة في B."
+        },
+
+        {
+          difficulty: "احترافي",
+          question: `ما ناتج الكود التالي؟
+
+def divide(a, b):
+    try:
+        return a / b
+    finally:
+        print("Finished")
+
+result = divide(8, 2)
+print(result)`,
+          options: [
+            "4 ثم Finished",
+            "Finished ثم 4.0",
+            "4.0 فقط",
+            "Error"
+          ],
+          answer: 1,
+          explanation: "كتلة finally تُنفذ حتى عند وجود return داخل try. لذلك تُطبع Finished أولًا، ثم تُرجع الدالة القيمة 4.0 وتُطبع."
+        },
+
+        {
+          difficulty: "احترافي",
+          question: `ما ناتج الكود التالي؟
+
+class Example:
+    @property
+    def value(self):
+        return 25
+
+obj = Example()
+print(obj.value)`,
+          options: [
+            "<property object>",
+            "25",
+            "Error",
+            "None"
+          ],
+          answer: 1,
+          explanation: "الـ property تسمح بالتعامل مع method كأنها attribute. لذلك obj.value تستدعي الدالة تلقائيًا وتُرجع 25 دون استخدام أقواس."
+        },
+
+        {
+          difficulty: "احترافي",
+          question: `ما ناتج الكود التالي؟
+
+def generator():
+    yield 1
+    yield 2
+    return 3
+
+g = generator()
+print(next(g))
+print(next(g))
+print(next(g, "Finished"))`,
+          options: [
+            "1 ثم 2 ثم 3",
+            "1 ثم 2 ثم Finished",
+            "1 ثم 2 ثم Error",
+            "Finished ثم 1 ثم 2"
+          ],
+          answer: 1,
+          explanation: "أول استدعاء next يُرجع 1، والثاني يُرجع 2. بعد ذلك ينتهي الـ Generator، والقيمة الافتراضية Finished في next تُرجع بدلًا من رفع StopIteration."
+        },
+
+        {
+          difficulty: "احترافي",
+          question: `ما ناتج الكود التالي؟
+
+from functools import reduce
+
+numbers = [1, 2, 3, 4]
+result = reduce(lambda a, b: a * b, numbers)
+
+print(result)`,
+          options: ["10", "24", "9", "120"],
+          answer: 1,
+          explanation: "reduce تطبق العملية بالتتابع: 1 * 2 = 2، ثم 2 * 3 = 6، ثم 6 * 4 = 24."
+        },
+
+        {
+          difficulty: "احترافي",
+          question: `ما التعقيد الزمني التقريبي للبحث الثنائي Binary Search في قائمة مرتبة تحتوي على n عنصرًا؟`,
+          options: [
+            "O(1)",
+            "O(n)",
+            "O(log n)",
+            "O(n²)"
+          ],
+          answer: 2,
+          explanation: "البحث الثنائي يستبعد نصف العناصر في كل خطوة، لذلك عدد الخطوات يتناسب مع log₂(n)، ويكون التعقيد O(log n)."
+        },
+
+        {
+          difficulty: "احترافي",
+          question: `ما ناتج الكود التالي؟
+
+class A:
+    def __init__(self):
+        self.x = 10
+
+class B(A):
+    def __init__(self):
+        super().__init__()
+        self.x += 5
+
+obj = B()
+print(obj.x)`,
+          options: ["5", "10", "15", "Error"],
+          answer: 2,
+          explanation: "super().__init__() يستدعي constructor الخاص بالأب A ويجعل self.x تساوي 10، ثم يضيف constructor الابن 5، فتكون النتيجة 15."
+        },
+
+        {
+          difficulty: "احترافي",
+          question: `أي عبارة تصف الفرق الأساسي بين is و == في Python؟`,
+          options: [
+            "كلاهما يقارن القيم فقط",
+            "is يقارن الهوية، و == يقارن تساوي القيم",
+            "== يقارن الهوية، و is يقارن القيم",
+            "is تُستخدم مع الأرقام فقط"
+          ],
+          answer: 1,
+          explanation: "العامل == يقارن ما إذا كانت القيم متساوية، بينما is يتحقق مما إذا كان المرجعان يشيران إلى نفس الكائن في الذاكرة."
+        },
+
+        {
+          difficulty: "احترافي",
+          question: `لديك قائمة كبيرة من العناصر وتريد التأكد من عدم تكرار العناصر، مع الحاجة إلى عمليات فحص عضوية سريعة غالبًا. أي بنية بيانات هي الأنسب؟`,
+          options: [
+            "List",
+            "Tuple",
+            "Set",
+            "String"
+          ],
+          answer: 2,
+          explanation: "Set تخزن عناصر فريدة دون تكرار، وتوفر عمليات فحص العضوية بمتوسط تعقيد زمني O(1)، لذلك تناسب هذا الاستخدام."
+        }
+
+      ]
+    };
+  </script>
+
+  <script src="../assets/exams.js"></script>
+</body>
+</html>
