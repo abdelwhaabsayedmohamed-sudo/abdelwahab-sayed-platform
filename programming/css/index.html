@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Academy | ABDELWAHAB SAYED</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background: #071426;
+      color: #e8f1ff;
+      line-height: 1.9;
+    }
+
+    header {
+      background: #0c203b;
+      border-bottom: 1px solid #1c4165;
+      padding: 22px 7%;
+    }
+
+    header a {
+      color: #55d6ff;
+      text-decoration: none;
+    }
+
+    .hero {
+      padding: 55px 7%;
+      background: linear-gradient(135deg, #102d50, #071426);
+    }
+
+    .hero h1 {
+      color: #55d6ff;
+      font-size: 38px;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: #c5d5e8;
+      max-width: 750px;
+    }
+
+    .container {
+      width: 86%;
+      max-width: 1050px;
+      margin: 35px auto;
+    }
+
+    .card {
+      background: #10233d;
+      border: 1px solid #1c4165;
+      border-radius: 15px;
+      padding: 25px;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      color: #55d6ff;
+      margin-bottom: 15px;
+    }
+
+    h3 {
+      color: #8bdfff;
+      margin: 18px 0 8px;
+    }
+
+    p, li {
+      color: #d0dced;
+    }
+
+    ul, ol {
+      padding-right: 25px;
+    }
+
+    .code {
+      direction: ltr;
+      text-align: left;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      background: #050e1b;
+      color: #8ee7ff;
+      border: 1px solid #234665;
+      border-radius: 10px;
+      padding: 18px;
+      margin: 14px 0;
+      font-family: Consolas, monospace;
+      font-size: 14px;
+    }
+
+    .note {
+      background: #102f43;
+      border-right: 4px solid #55d6ff;
+      padding: 14px;
+      border-radius: 8px;
+      margin-top: 15px;
+    }
+
+    .lesson-tag {
+      display: inline-block;
+      background: #123d59;
+      color: #55d6ff;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+
+    .exercise {
+      background: #142c46;
+      border: 1px dashed #55d6ff;
+      border-radius: 10px;
+      padding: 18px;
+      margin-top: 15px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #91a9c4;
+      border-top: 1px solid #1c4165;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 29px;
+      }
+
+      .container {
+        width: 92%;
+      }
+
+      .card {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a href="../index.html">← العودة إلى أكاديمية البرمجة</a>
+</header>
+
+<section class="hero">
+  <h1>CSS Academy 🎨</h1>
+  <p>
+    تعلم CSS من الصفر حتى الاحتراف، وتعرّف على كيفية تصميم
+    صفحات الويب وتنسيق الألوان والخطوط والتخطيطات.
+  </p>
+</section>
+
+<main class="container">
+
+  <section class="card">
+    <h2>مرحباً بك في مسار CSS</h2>
+    <p>
+      CSS اختصار لـ Cascading Style Sheets،
+      وهي لغة مسؤولة عن تنسيق صفحات الويب والتحكم في شكل العناصر.
+    </p>
+
+    <h3>ماذا ستتعلم في هذا المسار؟</h3>
+    <ul>
+      <li>أساسيات CSS وطرق إضافتها إلى HTML.</li>
+      <li>Selectors و Properties و Values.</li>
+      <li>الألوان والخلفيات والخطوط.</li>
+      <li>Box Model و Margin و Padding.</li>
+      <li>Flexbox و CSS Grid.</li>
+      <li>Responsive Design وتصميم صفحات للموبايل.</li>
+      <li>Animations و Transitions.</li>
+      <li>مشروعات عملية متكاملة.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <span class="lesson-tag">الدرس الأول</span>
+    <h2>مقدمة إلى CSS</h2>
+
+    <h3>1. ما هي CSS؟</h3>
+    <p>
+      تخيل أنك أنشأت صفحة HTML تحتوي على عنوان وفقرة وزر.
+      HTML تنشئ عناصر الصفحة، أما CSS فتتحكم في شكل هذه العناصر.
+    </p>
+
+    <h3>2. العلاقة بين HTML و CSS</h3>
+    <p>
+      HTML مسؤولة عن بناء الصفحة، وCSS مسؤولة عن تصميمها.
+      ويمكن تشبيه HTML بهيكل المنزل وCSS بالدهانات والديكور.
+    </p>
+
+    <h3>3. كيف نكتب CSS؟</h3>
+    <p>تتكون قاعدة CSS من ثلاثة أجزاء أساسية:</p>
+
+    <div class="code">selector {
+  property: value;
+}</div>
+
+    <ul>
+      <li><b>Selector:</b> العنصر الذي نريد تنسيقه.</li>
+      <li><b>Property:</b> الخاصية التي نريد تغييرها.</li>
+      <li><b>Value:</b> القيمة التي نعطيها للخاصية.</li>
+    </ul>
+
+    <h3>4. أول مثال عملي</h3>
+    <p>لدينا عنوان في HTML:</p>
+
+    <div class="code">&lt;h1&gt;Welcome to CSS&lt;/h1&gt;</div>
+
+    <p>نريد تغيير لونه إلى الأزرق:</p>
+
+    <div class="code">h1 {
+  color: blue;
+}</div>
+
+    <p>النتيجة: سيظهر العنوان باللون الأزرق.</p>
+
+    <h3>5. طرق إضافة CSS إلى HTML</h3>
+
+    <p><b>الطريقة الأولى: Inline CSS</b></p>
+    <p>نكتب التنسيق داخل العنصر نفسه باستخدام style:</p>
+
+    <div class="code">&lt;h1 style="color: red;"&gt;
+  Hello World
+&lt;/h1&gt;</div>
+
+    <p><b>الطريقة الثانية: Internal CSS</b></p>
+    <p>نكتب التنسيق داخل وسم style في صفحة HTML:</p>
+
+    <div class="code">&lt;head&gt;
+  &lt;style&gt;
+    h1 {
+      color: green;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;</div>
+
+    <p><b>الطريقة الثالثة: External CSS</b></p>
+    <p>
+      ننشئ ملفاً منفصلاً باسم style.css،
+      ثم نربطه بصفحة HTML باستخدام link:
+    </p>
+
+    <div class="code">&lt;link rel="stylesheet" href="style.css"&gt;</div>
+
+    <p>وفي ملف style.css نكتب:</p>
+
+    <div class="code">h1 {
+  color: cyan;
+  font-size: 30px;
+}</div>
+
+    <div class="note">
+      <b>قاعدة مهمة:</b>
+      في المشروعات الكبيرة نستخدم غالباً External CSS
+      لفصل التصميم عن محتوى HTML وتنظيم الكود.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>ملخص الدرس الأول</h2>
+    <ol>
+      <li>CSS لغة تنسيق وتصميم صفحات الويب.</li>
+      <li>Selector يحدد العنصر المطلوب.</li>
+      <li>Property تحدد ما الذي سنغيره.</li>
+      <li>Value تحدد القيمة الجديدة.</li>
+      <li>يمكن إضافة CSS بثلاث طرق: Inline و Internal و External.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>تدريبات الدرس الأول</h2>
+
+    <div class="exercise">
+      <h3>التدريب الأول</h3>
+      <p>اكتب قاعدة CSS تجعل لون جميع العناوين h1 أحمر.</p>
+    </div>
+
+    <div class="exercise">
+      <h3>التدريب الثاني</h3>
+      <p>ما الفرق بين HTML و CSS؟</p>
+    </div>
+
+    <div class="exercise">
+      <h3>التدريب الثالث</h3>
+      <p>اكتب كود HTML يربط الصفحة بملف CSS خارجي اسمه style.css.</p>
+    </div>
+
+    <div class="exercise">
+      <h3>التدريب الرابع</h3>
+      <p>في القاعدة التالية، حدد Selector و Property و Value:</p>
+      <div class="code">p {
+  color: white;
+}</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>خريطة الدروس القادمة</h2>
+    <ol>
+      <li>مقدمة إلى CSS وطرق إضافتها.</li>
+      <li>Selectors وأنواع المحددات.</li>
+      <li>Colors و Backgrounds.</li>
+      <li>Text و Fonts.</li>
+      <li>Width و Height.</li>
+      <li>Margin و Padding.</li>
+      <li>Box Model.</li>
+      <li>Display و Position.</li>
+      <li>Flexbox.</li>
+      <li>CSS Grid.</li>
+      <li>Responsive Design و Media Queries.</li>
+      <li>Transitions و Animations.</li>
+      <li>مشروعات تطبيقية شاملة.</li>
+    </ol>
+  </section>
+
+</main>
+
+<footer>
+  ABDELWAHAB SAYED | Programming Academy
+  <br>
+  جميع الحقوق محفوظة © 2026
+</footer>
+
+</body>
+</html>
