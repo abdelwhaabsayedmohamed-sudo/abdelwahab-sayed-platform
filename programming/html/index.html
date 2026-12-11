@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="تعلم HTML من الصفر باللغة العربية">
+<title>HTML Academy | ABDELWAHAB SAYED</title>
+<style>
+:root {
+  --bg:#061329;
+  --panel:#0c1e3a;
+  --card:#102747;
+  --border:#1d4169;
+  --text:#f3f7ff;
+  --muted:#a9bad0;
+  --cyan:#16d9f5;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(ellipse at top,#123968 0%,var(--bg) 60%);
+  color:var(--text);
+  font-family:Tahoma,Arial,sans-serif;
+  line-height:1.9;
+}
+header{
+  padding:17px 5%;
+  background:#051329;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.brand{color:var(--cyan);font-weight:bold;direction:ltr}
+a{color:var(--cyan);text-decoration:none}
+.container{width:min(950px,92%);margin:30px auto}
+.hero,.lesson,.info{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:23px;
+  margin-bottom:20px;
+}
+.hero{text-align:center;background:linear-gradient(135deg,#12365f,#0c1e3a)}
+.hero h1{font-size:34px;margin:5px}
+.muted{color:var(--muted)}
+.lesson h2{color:var(--cyan)}
+.code{
+  direction:ltr;
+  text-align:left;
+  background:#020b18;
+  color:#b7f5d5;
+  padding:18px;
+  border-radius:12px;
+  overflow-x:auto;
+  font-family:Consolas,monospace;
+  font-size:14px;
+}
+.example{
+  background:#07172b;
+  padding:15px;
+  border-right:4px solid var(--cyan);
+  border-radius:9px;
+}
+.button{
+  display:inline-block;
+  padding:10px 18px;
+  border-radius:10px;
+  background:#087cff;
+  color:white;
+  margin:5px;
+}
+footer{text-align:center;color:var(--muted);padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">ABDELWAHAB SAYED</div>
+  <a href="../index.html">العودة إلى أكاديمية البرمجة ←</a>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <p class="muted">PROGRAMMING ACADEMY / WEB DEVELOPMENT</p>
+  <h1>مسار HTML</h1>
+  <p>تعلم بناء صفحات الويب من الصفر حتى المستوى المتقدم.</p>
+  <span>المستوى: مبتدئ → متقدم</span>
+</section>
+
+<section class="info">
+  <h2>عن المسار</h2>
+  <p>
+    HTML اختصار لـ HyperText Markup Language.
+    وهي لغة توصيف تُستخدم لبناء هيكل صفحات الويب،
+    وتحديد العناوين والفقرات والصور والروابط والنماذج.
+  </p>
+  <p class="muted">
+    HTML ليست لغة برمجة بالمعنى التقليدي، لكنها أساس تطوير الويب.
+  </p>
+</section>
+
+<section class="lesson">
+  <h2>الدرس الأول: ما هي HTML؟</h2>
+  <p>
+    عندما تفتح موقعًا إلكترونيًا، فإن المتصفح يحتاج إلى معرفة
+    مكونات الصفحة وترتيبها. هنا يأتي دور HTML.
+  </p>
+
+  <h3>1. إنشاء أول ملف HTML</h3>
+  <p>افتح محرر الأكواد وأنشئ ملفًا باسم <b>index.html</b>.</p>
+
+  <h3>2. اكتب الهيكل الأساسي التالي:</h3>
+
+  <pre class="code"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;صفحتي الأولى&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;مرحبًا بالعالم&lt;/h1&gt;
+    &lt;p&gt;هذه أول صفحة HTML لي.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+  <h3>3. شرح أجزاء الكود</h3>
+  <ul>
+    <li><b>DOCTYPE:</b> يعرّف المتصفح أننا نستخدم HTML5.</li>
+    <li><b>html:</b> العنصر الأساسي الذي يحتوي الصفحة.</li>
+    <li><b>head:</b> يحتوي معلومات الصفحة وإعداداتها.</li>
+    <li><b>meta charset:</b> يحدد ترميز الحروف UTF-8.</li>
+    <li><b>title:</b> يحدد عنوان الصفحة في تبويب المتصفح.</li>
+    <li><b>body:</b> يحتوي المحتوى الظاهر للزائر.</li>
+    <li><b>h1:</b> عنوان رئيسي.</li>
+    <li><b>p:</b> فقرة نصية.</li>
+  </ul>
+
+  <h3>4. النتيجة المتوقعة</h3>
+  <div class="example">
+    <h2>مرحبًا بالعالم</h2>
+    <p>هذه أول صفحة HTML لي.</p>
+  </div>
+</section>
+
+<section class="lesson">
+  <h2>تدريب الدرس الأول</h2>
+  <ol>
+    <li>أنشئ ملفًا باسم index.html.</li>
+    <li>اكتب الهيكل الأساسي للصفحة.</li>
+    <li>غيّر العنوان إلى اسمك.</li>
+    <li>أضف فقرة تتحدث فيها عن نفسك.</li>
+  </ol>
+  <div class="example">
+    <b>التحدي:</b>
+    أنشئ صفحة شخصية تحتوي على عنوان رئيسي وفقرتين.
+  </div>
+</section>
+
+<section class="info">
+  <h2>خريطة المسار</h2>
+  <ol>
+    <li>مقدمة HTML والهيكل الأساسي — الدرس الأول متاح.</li>
+    <li>العناوين والفقرات والنصوص.</li>
+    <li>الروابط والصور.</li>
+    <li>القوائم والجداول.</li>
+    <li>النماذج وحقول الإدخال.</li>
+    <li>Semantic HTML وإمكانية الوصول.</li>
+    <li>مشروعات تطبيقية ومراجعة شاملة.</li>
+  </ol>
+  <p class="muted">
+    هذه خريطة الموضوعات المستهدفة، وسيتم إضافة الدروس التالية تدريجيًا.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  ABDELWAHAB SAYED — Educational Platform
+</footer>
+
+</body>
+</html>
