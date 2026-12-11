@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TypeScript Academy | ABDELWAHAB SAYED</title>
+<style>
+:root{--bg:#071426;--panel:#10243d;--text:#edf5ff;--muted:#a9bdd3;--accent:#3178c6;--border:#29425f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Tahoma,sans-serif;line-height:1.9}
+header{padding:28px 6%;background:linear-gradient(135deg,#102b4b,#071426);border-bottom:1px solid var(--border)}
+header a{color:#8fc5ff;text-decoration:none}
+header h1{margin:12px 0 4px;font-size:30px}
+header p{color:var(--muted);margin:0}
+main{width:min(1050px,92%);margin:28px auto}
+section{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:20px}
+h2{color:#8fc5ff;margin-top:0}
+h3{color:#c6e1ff}
+ul{padding-right:22px}
+li{margin:7px 0}
+code{direction:ltr;unicode-bidi:embed;color:#9ed0ff}
+pre{direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;background:#06101e;padding:17px;border-radius:12px;border:1px solid var(--border);color:#d8eaff;overflow-x:auto}
+.note{border-right:4px solid var(--accent);padding:12px 15px;background:#0a1a2d;border-radius:8px}
+footer{text-align:center;padding:25px;color:var(--muted)}
+.btn{display:inline-block;background:var(--accent);color:white;text-decoration:none;padding:9px 16px;border-radius:9px;margin-top:12px}
+</style>
+</head>
+<body>
+<header>
+<a href="../index.html">← العودة إلى أكاديمية البرمجة</a>
+<h1>TypeScript Academy</h1>
+<p>تعلم TypeScript من الصفر حتى بناء مشاريع احترافية</p>
+</header>
+
+<main>
+<section>
+<h2>مرحباً بك في مسار TypeScript</h2>
+<p>في هذا المسار سنتعلم TypeScript خطوة بخطوة، وهي لغة برمجة مبنية على JavaScript وتضيف إليها نظاماً للأنواع (Types)، مما يساعدنا على اكتشاف أخطاء كثيرة أثناء كتابة الكود.</p>
+<p>سنبدأ بالمفاهيم الأساسية، ثم ننتقل إلى الموضوعات المتقدمة والتطبيقات العملية.</p>
+</section>
+
+<section>
+<h2>ماذا ستتعلم؟</h2>
+<ul>
+<li>فهم TypeScript وعلاقتها بـ JavaScript.</li>
+<li>المتغيرات وأنواع البيانات.</li>
+<li>Type Inference و Type Annotations.</li>
+<li>الدوال وتحديد أنواع المدخلات والمخرجات.</li>
+<li>Arrays و Objects.</li>
+<li>Union Types و Type Aliases.</li>
+<li>Interfaces و Generics.</li>
+<li>Classes و Modules.</li>
+<li>التعامل مع الأخطاء و Type Narrowing.</li>
+<li>تنفيذ مشروع عملي باستخدام TypeScript.</li>
+</ul>
+</section>
+
+<section>
+<h2>الدرس الأول: ما هي TypeScript؟</h2>
+<h3>1. مفهوم TypeScript</h3>
+<p>TypeScript هي لغة طورتها Microsoft، وتضيف نظام أنواع ثابتاً إلى JavaScript. يتم تحويل كود TypeScript إلى JavaScript حتى تتمكن المتصفحات من تشغيله.</p>
+
+<h3>2. أول متغير في TypeScript</h3>
+<p>يمكننا تحديد نوع البيانات بعد اسم المتغير باستخدام النقطتين :</p>
+<pre><code>let studentName: string = "Abdelwahab";
+let age: number = 20;
+let isStudent: boolean = true;
+
+console.log(studentName);
+console.log(age);
+console.log(isStudent);</code></pre>
+
+<h3>3. أنواع البيانات الأساسية</h3>
+<pre><code>let name: string = "Ali";
+let score: number = 95;
+let passed: boolean = true;</code></pre>
+<ul>
+<li><code>string</code>: للنصوص.</li>
+<li><code>number</code>: للأرقام.</li>
+<li><code>boolean</code>: للقيم true و false.</li>
+</ul>
+
+<h3>4. Type Inference</h3>
+<p>أحياناً تستطيع TypeScript معرفة نوع المتغير تلقائياً من القيمة التي نعطيها له.</p>
+<pre><code>let city = "Beni Suef";
+let grade = 90;</code></pre>
+<p>هنا استنتجت TypeScript أن city من نوع string وأن grade من نوع number.</p>
+
+<h3>5. تحديد أنواع الدوال</h3>
+<pre><code>function addNumbers(a: number, b: number): number {
+    return a + b;
+}
+
+console.log(addNumbers(10, 20));</code></pre>
+<p>حددنا أن المدخلين رقمان، وأن الدالة تُرجع رقماً أيضاً.</p>
+
+<div class="note">
+<strong>معلومة مهمة:</strong>
+المتصفح لا يشغّل TypeScript مباشرة؛ يجب تحويل الملف إلى JavaScript باستخدام TypeScript Compiler.
+</div>
+</section>
+
+<section>
+<h2>ملخص الدرس الأول</h2>
+<ul>
+<li>TypeScript مبنية على JavaScript.</li>
+<li>تساعدنا الأنواع على اكتشاف أخطاء البرمجة مبكراً.</li>
+<li>نستخدم string و number و boolean للأنواع الأساسية.</li>
+<li>يمكن تحديد النوع يدوياً أو ترك TypeScript تستنتجه.</li>
+<li>يمكن تحديد أنواع مدخلات الدوال وقيمة الإرجاع.</li>
+</ul>
+</section>
+
+<section>
+<h2>تدريبات الدرس الأول</h2>
+<ol>
+<li>أنشئ متغيراً باسم student واجعل نوعه string.</li>
+<li>أنشئ متغيراً باسم age واجعل نوعه number.</li>
+<li>أنشئ متغيراً باسم isPassed واجعل نوعه boolean.</li>
+<li>اكتب دالة تستقبل رقمين وتُرجع حاصل ضربهما.</li>
+<li>ما الفرق بين TypeScript و JavaScript؟</li>
+</ol>
+</section>
+
+<section>
+<h2>خطة الدروس القادمة</h2>
+<ol>
+<li>Basic Types و Type Inference.</li>
+<li>Arrays و Tuples.</li>
+<li>Objects و Type Aliases.</li>
+<li>Union و Literal Types.</li>
+<li>Functions بالتفصيل.</li>
+<li>Interfaces.</li>
+<li>Generics.</li>
+<li>Classes و OOP.</li>
+<li>Modules و Type Narrowing.</li>
+<li>Async TypeScript.</li>
+<li>مشروع تطبيقي متكامل.</li>
+</ol>
+</section>
+
+<a class="btn" href="../index.html">العودة إلى الأكاديمية</a>
+</main>
+
+<footer>
+ABDELWAHAB SAYED © Programming Academy
+</footer>
+</body>
+</html>
