@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071629">
+<title>College Exams | ABDELWAHAB SAYED</title>
+<style>
+:root{
+  --bg:#071629;--panel:#10243d;--panel2:#142e4b;
+  --blue:#1688e8;--cyan:#19d5dc;--white:#f4f8ff;
+  --muted:#a8bad0;--border:rgba(255,255,255,.1);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--white);
+  font-family:Arial,Tahoma,sans-serif;
+}
+a{text-decoration:none;color:inherit}
+header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:19px 6%;background:#091b30;
+  border-bottom:1px solid var(--border);
+}
+.logo{color:var(--cyan);font-weight:900;font-size:18px}
+.back{
+  border:1px solid var(--border);padding:10px 15px;
+  border-radius:10px;color:var(--muted)
+}
+main{width:min(1100px,92%);margin:30px auto 60px}
+.hero{
+  padding:35px 25px;border-radius:20px;
+  background:linear-gradient(120deg,#123e70,#0d6975);
+}
+.hero small{color:#b5f5ff;font-weight:bold;letter-spacing:2px}
+.hero h1{font-size:clamp(26px,5vw,38px);margin:14px 0}
+.hero p{line-height:1.9;color:#e0efff;margin:0}
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:12px;margin:20px 0;
+}
+.stat{
+  background:var(--panel);border:1px solid var(--border);
+  padding:17px;border-radius:14px;text-align:center;
+}
+.stat strong{display:block;font-size:24px;color:var(--cyan)}
+.stat span{font-size:12px;color:var(--muted)}
+.section-title{margin:35px 0 17px;font-size:23px}
+.subjects{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:16px;
+}
+.subject{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:17px;padding:21px;transition:.2s;
+}
+.subject:hover{transform:translateY(-4px);border-color:var(--cyan)}
+.subject .icon{font-size:34px}
+.subject h3{margin:12px 0 8px;font-size:19px}
+.subject p{color:var(--muted);font-size:13px;line-height:1.8;min-height:44px}
+.subject .details{font-size:12px;color:var(--cyan);margin-top:13px}
+.levels{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:12px;
+}
+.level{
+  padding:17px;background:var(--panel);
+  border:1px solid var(--border);border-radius:13px;
+}
+.level strong{display:block;margin-bottom:8px}
+.level span{font-size:12px;color:var(--muted)}
+.green{color:#42db9b}.blue{color:#54b7ff}
+.orange{color:#ffbd59}.red{color:#ff7777}
+.exam-info{
+  background:#10243d;border:1px solid var(--border);
+  border-radius:17px;padding:22px;margin-top:28px;
+}
+.exam-info h3{margin-top:0;color:var(--cyan)}
+.exam-info ul{padding-right:20px;line-height:2.2;color:#d4e1f2}
+.note{
+  color:var(--muted);font-size:13px;line-height:1.9;
+  background:#0c2036;border:1px solid var(--border);
+  padding:18px;border-radius:13px;margin-top:20px;
+}
+footer{
+  text-align:center;padding:23px;border-top:1px solid var(--border);
+  color:#8298b2;font-size:13px;
+}
+@media(max-width:550px){
+  header{padding:15px 4%}
+  .logo{font-size:14px}
+  .stats{grid-template-columns:1fr}
+  .hero{padding:27px 19px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">ABDELWAHAB SAYED</div>
+  <a class="back" href="../index.html">العودة لمركز الاختبارات ↩</a>
+</header>
+
+<main>
+
+<section class="hero">
+  <small>COLLEGE EXAMINATIONS</small>
+  <h1>🎓 اختبارات الكلية</h1>
+  <p>
+    مركز الاختبارات الجامعية لطلاب كلية الحاسبات والذكاء الاصطناعي.
+    اختبر فهمك، وطوّر مستواك، واستعد للامتحانات الجامعية
+    من خلال تدريبات متدرجة وامتحانات شاملة.
+  </p>
+</section>
+
+<section class="stats">
+  <div class="stat">
+    <strong>05</strong>
+    <span>مواد جامعية</span>
+  </div>
+  <div class="stat">
+    <strong>04</strong>
+    <span>مستويات صعوبة</span>
+  </div>
+  <div class="stat">
+    <strong>30</strong>
+    <span>سؤالًا في الامتحان الشامل</span>
+  </div>
+</section>
+
+<h2 class="section-title">اختر المادة الجامعية</h2>
+
+<section class="subjects">
+
+  <a class="subject" href="math-1.html">
+    <div class="icon">📐</div>
+    <h3>Math 1</h3>
+    <p>الرياضيات المتقدمة والتفاضل والتكامل والتطبيقات الرياضية.</p>
+    <div class="details">عرض الاختبارات والمستويات ←</div>
+  </a>
+
+  <a class="subject" href="math-zero.html">
+    <div class="icon">🔢</div>
+    <h3>Math Zero</h3>
+    <p>الرياضيات التمهيدية والأساسيات والقواعد الرياضية.</p>
+    <div class="details">عرض الاختبارات والمستويات ←</div>
+  </a>
+
+  <a class="subject" href="physics.html">
+    <div class="icon">⚛️</div>
+    <h3>Physics</h3>
+    <p>الفيزياء العامة والحركة والطاقة والمتجهات والموائع.</p>
+    <div class="details">عرض الاختبارات والمستويات ←</div>
+  </a>
+
+  <a class="subject" href="electronics.html">
+    <div class="icon">🔌</div>
+    <h3>Electronics</h3>
+    <p>الإلكترونيات والمكونات والدوائر والمفاهيم الأساسية.</p>
+    <div class="details">عرض الاختبارات والمستويات ←</div>
+  </a>
+
+  <a class="subject" href="intro-cs.html">
+    <div class="icon">💻</div>
+    <h3>Intro to CS</h3>
+    <p>مقدمة علوم الحاسب والمنطق والخوارزميات ومفاهيم الحوسبة.</p>
+    <div class="details">عرض الاختبارات والمستويات ←</div>
+  </a>
+
+</section>
+
+<h2 class="section-title">مستويات الاختبارات</h2>
+
+<section class="levels">
+  <div class="level">
+    <strong class="green">01 — Beginner</strong>
+    <span>تأسيسي: فهم القواعد والمفاهيم الأساسية.</span>
+  </div>
+  <div class="level">
+    <strong class="blue">02 — Intermediate</strong>
+    <span>متوسط: تطبيق القواعد وحل المسائل.</span>
+  </div>
+  <div class="level">
+    <strong class="orange">03 — Advanced</strong>
+    <span>متقدم: تحليل مسائل مركبة ومتعددة الأفكار.</span>
+  </div>
+  <div class="level">
+    <strong class="red">04 — Expert</strong>
+    <span>احترافي: تحديات عميقة وأسئلة عالية الصعوبة.</span>
+  </div>
+</section>
+
+<section class="exam-info">
+  <h3>📝 مواصفات الامتحان الشامل</h3>
+  <ul>
+    <li>30 سؤالًا في الامتحان الشامل لكل مادة.</li>
+    <li>مدة افتراضية 90 دقيقة، قابلة للتعديل حسب طبيعة المادة.</li>
+    <li>أسئلة متنوعة ومتدرجة في مستوى الصعوبة.</li>
+    <li>عداد زمني واضح أثناء أداء الامتحان.</li>
+    <li>التنقل بين الأسئلة والعودة إليها قبل التسليم.</li>
+    <li>تسليم تلقائي عند انتهاء الوقت.</li>
+    <li>حساب النتيجة والنسبة المئوية بعد التسليم.</li>
+    <li>عرض الإجابات الصحيحة والخاطئة مع شرح تفصيلي.</li>
+    <li>إمكانية مراجعة الأخطاء وإعادة الاختبار.</li>
+  </ul>
+</section>
+
+<div class="note">
+  <strong>تنبيه:</strong>
+  هذه الصفحة هي بوابة مواد الكلية.
+  الاختبارات الفعلية ستُجهّز داخل صفحات المواد،
+  ولن يُنشر امتحان قبل تجهيز أسئلته وإجاباته ومراجعته.
+  امتحان Math Zero الحالي يجب ربطه وتكامل نظامه دون تكرار محتواه.
+</div>
+
+</main>
+
+<footer>
+  © 2026 ABDELWAHAB SAYED
+  <br>منصة البشمهندس عبدالوهاب سيد التعليمية
+</footer>
+
+</body>
+</html>
